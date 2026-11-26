@@ -198,7 +198,7 @@
             <tr><th scope="row" class="text-cell">T3 以上的通用裝備</th><td class="text-cell">從角色的一轉職業往下找可用的二轉分支。通用裝備可同時納入同系的兩條二轉分支，例如魔法師系同時包含巫師與賢者。</td></tr>
             <tr><th scope="row" class="text-cell">T3 以上的限職裝備</th><td class="text-cell">裝備只列二轉職業時，採裝備列出的二轉職業。其他限職裝備先從角色職業系挑符合的二轉。若沒有符合的二轉，會用符合的一轉，或改從裝備允許的職業系找候選。</td></tr>
             <tr><th scope="row" class="text-cell">忍者、神槍手</th><td class="text-cell">這兩系沒有二轉。符合裝備職業條件時，T3 以上仍可使用一轉技能候選。</td></tr>
-            <tr><th scope="row" class="text-cell">三轉角色</th><td class="text-cell">鐵匠洗鍊仍依二轉候選規則處理。符合裝備限制時，新取得的 T3 以上傳說裝備還可能產生角色自己的三轉技能詞綴。</td></tr>
+            <tr><th scope="row" class="text-cell">三轉角色</th><td class="text-cell">鐵匠洗鍊仍依對應的前置職業候選規則處理，候選不含三轉技能。要找三轉技能詞綴，請看<a href="#reroll-third-job">下方取得條件</a>。</td></tr>
           </tbody>
         </table>
       </div>
@@ -209,6 +209,20 @@
       </ul>
       <p class="note">舊裝備可能保留現在洗不到的技能詞綴。遊戲會保留 T3 以上既有的一轉詞綴。其他已不符合裝備規則的舊技能可能在存檔或領信時由系統換成合格技能，傷害百分比保留。沒有技能可換時，該條詞綴可能移除。</p>
       <p class="note">各技能被抽中的機率尚未確認。</p>
+
+      <h3 id="reroll-third-job">三轉技能詞綴怎麼取得</h3>
+      <div class="table-scroll" role="region" aria-labelledby="reroll-third-job" tabindex="0">
+        <table aria-labelledby="reroll-third-job">
+          <thead><tr><th scope="col" class="text-cell">方式</th><th scope="col" class="text-cell">三轉技能詞綴的規則</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="text-cell">撿新掉落的傳說裝備</th><td class="text-cell"><strong>用已三轉的角色撿取 T3 以上、該角色能裝備的傳說裝備。</strong>生成技能詞綴時，才有機會抽到該角色自己的三轉技能，且仍須符合武器種類等限制。例如盧恩騎士有機會撿到「點火爆破 傷害 +15%」。</td></tr>
+            <tr><th scope="row" class="text-cell">購買裝備</th><td class="text-cell">可購買別人已刷到、且已帶有你要的三轉技能詞綴的裝備。購買時沿用裝備原有的詞綴。</td></tr>
+            <tr><th scope="row" class="text-cell">鐵匠洗鍊</th><td class="text-cell"><strong>自己撿的和買來的裝備都洗不出三轉技能詞綴</strong>，角色已三轉也一樣。裝備已帶三轉技能時，洗其他條可以保留。換掉這一條後，無法靠鐵匠洗回來。</td></tr>
+            <tr><th scope="row" class="text-cell">轉職與低階裝備</th><td class="text-cell">轉職本身不會重抽既有的技能詞綴。T1～T2 裝備的掉落技能詞綴仍取一轉候選。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">三轉技能進入候選後的抽中機率尚未公布。遠征刻印另有候選規則，是否包含三轉技能尚未確認。</p>
 
       <h3 id="reroll-skill-examples">摩菲斯臂環的候選範例</h3>
       <p class="description">咒術士洗沒有職業限制的 T8 摩菲斯臂環，可以洗到巫師 6 招和賢者 5 招。這 11 招還要扣除原詞條。例如原本是暴風雪，就有另 10 招可換。</p>
