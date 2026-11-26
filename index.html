@@ -109,6 +109,7 @@
     <a href="#reroll">洗鍊詞綴</a>
     <a href="#drop-settings">關卡掉落率</a>
     <a href="#boss-card-title">王卡計算器</a>
+    <a href="#damage">傷害怎麼算</a>
     <a href="#party">一般遠征組隊</a>
     <a href="#raid">遠征副本擲骰</a>
     <a href="#intruders">隱藏 BOSS</a>
@@ -268,6 +269,48 @@
           </tbody>
         </table>
       </div>
+    </section>
+
+    <section aria-labelledby="damage">
+      <h2 id="damage">傷害怎麼算</h2>
+      <p class="description">先用攻擊力算出威力倍率，再套上技能增傷、局內等級和爆擊等倍率。多段技能會逐段計算。</p>
+      <p><strong>單段傷害 ≈ 技能單段基礎傷害 × 威力倍率 × 增傷倍率 × 其他倍率</strong></p>
+      <div class="table-scroll" role="region" aria-label="單段傷害的三組倍率" tabindex="0">
+        <table aria-label="單段傷害的三組倍率">
+          <thead><tr><th scope="col" class="text-cell">倍率</th><th scope="col" class="text-cell">包含哪些項目</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="text-cell">威力倍率</th>
+              <td class="text-cell">依技能用近戰 ATK、遠程 ATK、MATK，或遠程 ATK＋MATK（混合型），再按角色轉職階段換算。精確算法見下方。</td>
+            </tr>
+            <tr>
+              <th scope="row" class="text-cell">增傷倍率</th>
+              <td class="text-cell"><strong>通用傷害</strong>（如裝備、卡片、天賦的「傷害 +%」）與<strong>指定技能傷害</strong>（如暴風雪 +%、局內升級選卡、適用的元素天賦）分開計算。各組先加總，同組 +20% 和 +18% 為 ×1.38。若兩者各屬一組，就是 ×1.20 × 1.18。</td>
+            </tr>
+            <tr>
+              <th scope="row" class="text-cell">其他倍率</th>
+              <td class="text-cell">
+                <ul>
+                  <li><strong>角色與局內條件</strong>　職業固定倍率、局內每級 +3%（Lv11 為 ×1.30）、暫時傷害增益、士氣、祝福、低血量或站定增傷。</li>
+                  <li><strong>目標與技能條件</strong>　對首領／菁英及首領／不死系的增傷、標記或中毒等易傷、特定技能對冰凍或石化的加成、敵人格擋減傷。兩種首領增傷都符合時各乘一次。</li>
+                  <li><strong>爆擊與浮動</strong>　爆擊基本 ×1.60，會受額外爆擊傷害與溢出的爆擊率影響。一般單段另乘 ×0.90～1.10。</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">以上用於一般直接命中。技能特有效果（如三導管共用加成）和持續傷害可能另有算法。</p>
+      <p><strong>咒術師例子</strong>　已算入威力與增傷的一段法術為 1,000，套用職業 ×1.26 和局內 Lv11 的 ×1.30，結果是 <strong>1,638</strong>，再看爆擊與浮動。</p>
+      <details>
+        <summary>展開精確倍率</summary>
+        <ul>
+          <li>近戰 ATK＝基礎 ATK＋3 × STR。遠程 ATK＝基礎 ATK＋STR＋3 × DEX。MATK＝基礎 MATK＋3 × INT。混合傷害使用遠程 ATK＋MATK。</li>
+          <li>手動配點超過 99 的部分效果減半，裝備加成照常計入。</li>
+          <li>用對應的攻擊力除以 15.46 得到 X。一轉威力倍率是 1＋0.045 × X²。二、三轉取「1＋0.0075 × X³」和「一轉倍率 × 1.5」中較大的值。</li>
+          <li>例如 MATK 300 時，一轉威力約 ×17.94，二、三轉約 ×55.80。以角色的轉職階段計算。</li>
+        </ul>
+      </details>
     </section>
 
     <section aria-labelledby="party">
