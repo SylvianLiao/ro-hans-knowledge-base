@@ -67,6 +67,17 @@
     .source { margin-top: .85rem; font-size: .85rem; }
     section ul { margin: .5rem 0 0; padding-left: 1.45rem; }
     section li + li { margin-top: .4rem; }
+    .card-calculator { margin-bottom: 1.25rem; padding: 0 0 1.15rem; border-bottom: 1px solid var(--line); }
+    .card-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem 1.5rem; }
+    .card-setting { display: grid; grid-template-columns: auto minmax(0, 1fr) 4.5em; gap: .5rem; align-items: center; }
+    .card-setting input { width: 100%; min-width: 0; margin: 0; accent-color: var(--accent); }
+    .card-setting span { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-summary { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; margin-top: .85rem; }
+    .card-summary output { color: var(--accent); font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .card-actions button { padding: .25rem .65rem; color: var(--text); background: var(--background); border: 1px solid var(--line); border-radius: .4rem; font: inherit; cursor: pointer; }
+    .card-actions button:hover { border-color: var(--muted); }
+    .card-calculator :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
     @media (max-width: 40rem) {
       body { width: calc(100% - 1rem); gap: .6rem; margin-top: 1.6rem; }
@@ -74,6 +85,9 @@
       nav a { padding: .4rem .3rem; }
       section { padding: .85rem; }
       th, td { padding-right: .5rem; padding-left: .5rem; }
+      .card-controls { grid-template-columns: minmax(0, 1fr); }
+      .card-setting { grid-template-columns: 1fr auto; }
+      .card-setting input { grid-column: 1 / -1; grid-row: 2; }
     }
 
     @media print {
@@ -211,6 +225,22 @@
 
     <section aria-labelledby="drop-settings">
       <h2 id="drop-settings">關卡掉落率</h2>
+      <form class="card-calculator" id="boss-card-calculator" aria-labelledby="boss-card-title">
+        <h3 id="boss-card-title">王卡掉率計算器</h3>
+        <p class="description">調整一般遠征的關卡參數，查看每次擊殺一隻會掉卡的王時的估算掉率。</p>
+        <div class="card-controls">
+          <div class="card-setting"><label for="boss-card-count">怪物數量</label><input id="boss-card-count" type="range" min="100" max="2000" value="100"><span aria-hidden="true">100%</span></div>
+          <div class="card-setting"><label for="boss-card-damage">怪物傷害</label><input id="boss-card-damage" type="range" min="100" max="2000" value="100"><span aria-hidden="true">100%</span></div>
+          <div class="card-setting"><label for="boss-card-hp">怪物血量</label><input id="boss-card-hp" type="range" min="100" max="2000" value="100"><span aria-hidden="true">100%</span></div>
+          <div class="card-setting"><label for="boss-card-speed">怪物速度</label><input id="boss-card-speed" type="range" min="100" max="2000" value="100"><span aria-hidden="true">100%</span></div>
+          <div class="card-setting"><label for="boss-card-events">事件頻率</label><input id="boss-card-events" type="range" min="100" max="2000" value="100"><span aria-hidden="true">100%</span></div>
+          <div class="card-setting"><label for="boss-card-tier">刷關等級</label><input id="boss-card-tier" type="range" min="1" max="20" value="1"><span aria-hidden="true">Lv 1</span></div>
+        </div>
+        <div class="card-summary">
+          <div><span id="boss-card-rate-label">王卡掉率</span> <output id="boss-card-rate" aria-labelledby="boss-card-rate-label" for="boss-card-count boss-card-damage boss-card-hp boss-card-speed boss-card-events boss-card-tier">0.10%</output></div>
+          <div class="card-actions"><button type="button" id="boss-card-default">還原預設</button><button type="button" id="boss-card-max">全部拉滿</button></div>
+        </div>
+      </form>
       <p class="description">刷小王或最終王（MVP）的裝備時，先看關卡參數下方的「掉寶 ×N」。</p>
       <div class="table-scroll" role="region" aria-labelledby="drop-settings" tabindex="0">
         <table aria-labelledby="drop-settings">
@@ -304,5 +334,57 @@
       <p class="note">6～30 人遠征副本的材料屬於每位符合資格玩家的通關獎勵，和王裝擲骰分開。領獎須在場活動至少 60 秒，且沒有中途主動離開。</p>
     </section>
   </main>
+  <script>
+    (() => {
+      const calculator = document.getElementById('boss-card-calculator');
+      const fields = [...calculator.querySelectorAll('input[type="range"]')];
+      const rate = document.getElementById('boss-card-rate');
+      const originalLimits = { count: 3, damage: 1.5, hp: 2, speed: 1.5, events: 2 };
+      const percent = new Intl.NumberFormat('zh-TW', {
+        style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2
+      });
+
+      function bossCardRate(difficulty) {
+        let base = 1;
+        let excess = difficulty.tier;
+        for (const [key, limit] of Object.entries(originalLimits)) {
+          const value = difficulty[key];
+          base += (Math.min(value, limit) - 1) / (limit - 1) / 5;
+          excess *= Math.max(1, value / limit);
+        }
+        const average = Math.exp(Object.values(difficulty).reduce((sum, value) => sum + Math.log(value), 0) / 6);
+        const gearMultiplier = Math.min(20, base * excess ** 0.37);
+        if (average <= 5) return gearMultiplier * 0.001;
+        const curve = average <= 10
+          ? 20 + 30 * Math.log2(average / 5)
+          : 50 + 25 * Math.log2(Math.min(20, average) / 10);
+        return Math.max(gearMultiplier, curve) * 0.001;
+      }
+
+      function update() {
+        const difficulty = {};
+        for (const field of fields) {
+          const key = field.id.slice('boss-card-'.length);
+          const value = field.valueAsNumber;
+          const label = key === 'tier' ? 'Lv ' + value : value.toLocaleString('zh-TW') + '%';
+          field.nextElementSibling.textContent = label;
+          field.setAttribute('aria-valuetext', label);
+          difficulty[key] = key === 'tier' ? value : value / 100;
+        }
+        rate.value = percent.format(bossCardRate(difficulty));
+      }
+
+      calculator.addEventListener('input', update);
+      document.getElementById('boss-card-default').addEventListener('click', () => {
+        calculator.reset();
+        update();
+      });
+      document.getElementById('boss-card-max').addEventListener('click', () => {
+        fields.forEach(field => { field.value = field.max; });
+        update();
+      });
+      update();
+    })();
+  </script>
 </body>
 </html>
