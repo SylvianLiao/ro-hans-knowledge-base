@@ -53,6 +53,8 @@
     .description, .note, .source { color: var(--muted); }
     .description { margin: .35rem 0 .85rem; }
     .note { margin-top: .9rem; font-size: .9rem; }
+    .attribute-chart { margin: .85rem 0; }
+    .attribute-chart img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: .6rem; }
     strong, a { color: var(--accent); }
     a { text-underline-offset: .2em; }
     .table-scroll { overflow-x: auto; }
@@ -110,6 +112,7 @@
     <a href="#drop-settings">關卡掉落率</a>
     <a href="#boss-card-title">王卡計算器</a>
     <a href="#damage">傷害怎麼算</a>
+    <a href="#character-stats">角色數值</a>
     <a href="#party">一般遠征組隊</a>
     <a href="#raid">遠征副本擲骰</a>
     <a href="#intruders">隱藏 BOSS</a>
@@ -306,11 +309,47 @@
         <summary>展開精確倍率</summary>
         <ul>
           <li>近戰 ATK＝基礎 ATK＋3 × STR。遠程 ATK＝基礎 ATK＋STR＋3 × DEX。MATK＝基礎 MATK＋3 × INT。混合傷害使用遠程 ATK＋MATK。</li>
-          <li>手動配點超過 99 的部分效果減半，裝備加成照常計入。</li>
+          <li>STR、INT、DEX 的手動配點超過 99 時，超出的部分只提供一半攻擊力，裝備加成照常計入。</li>
           <li>用對應的攻擊力除以 15.46 得到 X。一轉威力倍率是 1＋0.045 × X²。二、三轉取「1＋0.0075 × X³」和「一轉倍率 × 1.5」中較大的值。</li>
           <li>例如 MATK 300 時，一轉威力約 ×17.94，二、三轉約 ×55.80。以角色的轉職階段計算。</li>
         </ul>
       </details>
+    </section>
+
+    <section aria-labelledby="character-stats">
+      <h2 id="character-stats">角色數值上限與配點效益</h2>
+      <p class="description">手動配點每項最高 <strong>150</strong>。從第 <strong>100</strong> 點起，STR、INT、DEX 提供的攻擊力減半，裝備給的屬性仍照原本的效益計算。</p>
+
+      <h3 id="stat-caps">面板數值上限</h3>
+      <div class="table-scroll" role="region" aria-labelledby="stat-caps" tabindex="0">
+        <table aria-labelledby="stat-caps">
+          <thead><tr><th scope="col" class="text-cell">面板數值</th><th scope="col" class="text-cell">上限與效益</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="text-cell">爆擊、爆擊傷害</th><td class="text-cell">一般可爆擊的命中在 <strong>100% 爆擊率</strong>時必爆。超過後，每多 1 個百分點，爆傷倍率在 PvE 加 0.05，會戰加 0.025。例如 120% 爆擊率在 PvE 會額外加 1.00 倍爆傷。爆傷倍率未見固定上限。</td></tr>
+            <tr><th scope="row" class="text-cell">Flee（迴避）</th><td class="text-cell">常駐面板最多 <strong>50%</strong>。算入臨時增益後，實際迴避機率在 PvE 上限為 <strong>75%</strong>，會戰為 50%。</td></tr>
+            <tr><th scope="row" class="text-cell">雙倍投擲、擊中暈眩</th><td class="text-cell">有效機率最多 100%。雙倍投擲只對可重複施放的技能生效，面板上的擊中暈眩對首領無效。</td></tr>
+            <tr><th scope="row" class="text-cell">急速、詠唱速度</th><td class="text-cell">縮短率＝數值 ÷（100＋數值）。越堆越平緩。急速 286 對應冷卻縮短 74.1%，詠唱速度 266 對應詠唱縮短 72.7%。DEX 可另把詠唱時間降到 0。</td></tr>
+            <tr><th scope="row" class="text-cell">DEF（防禦力）</th><td class="text-cell">減傷率＝DEF ÷（DEF＋80）。DEF 247 約減傷 75.5%，繼續往上會逐漸逼近 100%。</td></tr>
+            <tr><th scope="row" class="text-cell">受到的傷害</th><td class="text-cell">自身減傷逐漸逼近 85%。加上臨時減傷後，這一項在 PvE 通常封頂 <strong>85%</strong>，特殊格擋可例外，會戰封頂 <strong>70%</strong>。DEF 再另外乘算。</td></tr>
+            <tr><th scope="row" class="text-cell">速度、範圍</th><td class="text-cell">面板加成越堆越平緩，逐漸逼近 <strong>+200%</strong>，也就是基礎值的 3 倍。臨時移速增益與個別技能範圍另算。</td></tr>
+            <tr><th scope="row" class="text-cell">護甲</th><td class="text-cell">未見固定上限。一般受擊先扣護甲，再乘百分比減傷，這一步最低扣 1 HP。</td></tr>
+            <tr><th scope="row" class="text-cell">HP、傷害、EXP、Zeny、對首領與菁英傷害、回復</th><td class="text-cell">一般面板結算中，未查到這六項有統一固定上限。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>六項基礎屬性的效益曲線</h3>
+      <figure class="attribute-chart">
+        <a href="RO-Hans-基礎屬性效益曲線.png">
+          <img src="RO-Hans-基礎屬性效益曲線.png" alt="STR、INT 的攻擊力在 99 點後斜率減半，AGI 縮短冷卻的效益逐漸變小，DEX 在 100 與 150 點達到瞬發，VIT 與 LUK 維持線性成長。點開查看原圖。" width="1500" height="1080" loading="lazy">
+        </a>
+      </figure>
+      <ul>
+        <li><strong>STR、INT、DEX</strong>　99 點後，STR 的近戰 ATK、INT 的 MATK、DEX 的遠程 ATK 都從每點 +3 降為 +1.5。STR 提供的遠程 ATK 也從每點 +1 降為 +0.5。</li>
+        <li><strong>DEX</strong>　總 DEX 達 100 時單體技能瞬發，達 150 時範圍技能也瞬發。雙倍投擲維持每點 +0.1 個百分點。</li>
+        <li><strong>AGI、VIT、LUK</strong>　AGI 到 99 約縮短 40% 冷卻，到 150 約縮短 50%。VIT、LUK 在 99 點沒有額外折扣。</li>
+      </ul>
+      <p class="note">配點成本每 10 點提高。從 1 加到 99 共花 628 點，從 99 加到 150 再花 706 點。</p>
     </section>
 
     <section aria-labelledby="party">
