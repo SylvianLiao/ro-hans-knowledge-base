@@ -107,7 +107,7 @@
   </header>
   <nav aria-label="篇章目錄">
     <a href="#refinement">精煉費用</a>
-    <a href="#stars">升星材料</a>
+    <a href="#stars">升星材料與費用</a>
     <a href="#reroll">洗鍊詞綴</a>
     <a href="#drop-settings">關卡掉落率</a>
     <a href="#boss-card-title">王卡計算器</a>
@@ -148,7 +148,7 @@
 
     <section aria-labelledby="stars">
       <h2 id="stars">升星到 ★7～★10</h2>
-      <p class="description">從 ★0 起算。表內為平均材料消耗量，已計入掉星後補回的材料。</p>
+      <p class="description">防具與飾品從 ★0 起算。材料和卡普拉點數都已計入失敗掉星後重升的平均消耗。點數四捨五入到整數。</p>
       <div class="table-scroll" role="region" aria-labelledby="stars" tabindex="0">
         <table aria-labelledby="stars">
           <thead>
@@ -156,18 +156,32 @@
               <th scope="col">目標</th>
               <th scope="col">濃縮鋁（個）</th>
               <th scope="col">高濃縮鋁（個）</th>
+              <th scope="col">卡普拉點數</th>
             </tr>
           </thead>
           <tbody>
-            <tr><th scope="row">★7</th><td>5.73</td><td>3.75</td></tr>
-            <tr><th scope="row">★8</th><td>6.04</td><td>10.00</td></tr>
-            <tr><th scope="row">★9</th><td>6.75</td><td>27.92</td></tr>
-            <tr><th scope="row">★10</th><td>9.60</td><td>104.58</td></tr>
+            <tr><th scope="row">★7</th><td>5.73</td><td>3.75</td><td>5,532</td></tr>
+            <tr><th scope="row">★8</th><td>6.04</td><td>10.00</td><td>38,561</td></tr>
+            <tr><th scope="row">★9</th><td>6.75</td><td>27.92</td><td>154,296</td></tr>
+            <tr><th scope="row">★10</th><td>9.60</td><td>104.58</td><td>675,235</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">升到 ★1～★5 每次用 1 個濃縮鋁，升到 ★6～★10 每次用 1 個高濃縮鋁。失敗掉 1 星，裝備和卡片會保留。</p>
-      <p class="note">若防具已經 ★7，升到 ★10 平均還需 <strong>3.87 個濃縮鋁</strong>與 <strong>100.83 個高濃縮鋁</strong>。</p>
+      <p class="note">若防具已經 ★7，升到 ★10 平均還需 <strong>3.87 個濃縮鋁</strong>、<strong>100.83 個高濃縮鋁</strong>與 <strong>669,703 卡普拉點數</strong>。</p>
+
+      <h3 id="star-attempt-costs">每次嘗試的費用</h3>
+      <div class="table-scroll" role="region" aria-labelledby="star-attempt-costs" tabindex="0">
+        <table aria-labelledby="star-attempt-costs">
+          <thead><tr><th scope="col">目標星級</th><th scope="col" class="text-cell">防具／飾品材料</th><th scope="col">卡普拉點數</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">★1～★4</th><td class="text-cell">濃縮鋁 ×1</td><td>50</td></tr>
+            <tr><th scope="row">★5</th><td class="text-cell">濃縮鋁 ×1</td><td>1,000</td></tr>
+            <tr><th scope="row">★6～★7</th><td class="text-cell">高濃縮鋁 ×1</td><td>1,000</td></tr>
+            <tr><th scope="row">★8～★10</th><td class="text-cell">高濃縮鋁 ×1</td><td>11,600</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">成功與失敗都會消耗點數和材料。失敗掉 1 星，裝備和卡片會保留。</p>
     </section>
 
     <section aria-labelledby="reroll">
