@@ -111,7 +111,8 @@
     <a href="#reroll">洗鍊詞綴</a>
     <a href="#drop-settings">關卡掉落率</a>
     <a href="#boss-card-title">王卡計算器</a>
-    <a href="#damage">傷害怎麼算</a>
+    <a href="#damage">傷害計算公式</a>
+    <a href="#incoming-damage">受傷計算公式</a>
     <a href="#character-stats">角色數值</a>
     <a href="#party">一般遠征組隊</a>
     <a href="#raid">遠征副本擲骰</a>
@@ -275,7 +276,7 @@
     </section>
 
     <section aria-labelledby="damage">
-      <h2 id="damage">傷害怎麼算</h2>
+      <h2 id="damage">傷害計算公式</h2>
       <p class="description">先用攻擊力算出威力倍率，再套上技能增傷、局內等級和爆擊等倍率。多段技能會逐段計算。</p>
       <p><strong>單段傷害 ≈ 技能單段基礎傷害 × 威力倍率 × 增傷倍率 × 其他倍率</strong></p>
       <div class="table-scroll" role="region" aria-label="單段傷害的三組倍率" tabindex="0">
@@ -312,6 +313,32 @@
           <li>STR、INT、DEX 的手動配點超過 99 時，超出的部分只提供一半攻擊力，裝備加成照常計入。</li>
           <li>用對應的攻擊力除以 15.46 得到 X。一轉威力倍率是 1＋0.045 × X²。二、三轉取「1＋0.0075 × X³」和「一轉倍率 × 1.5」中較大的值。</li>
           <li>例如 MATK 300 時，一轉威力約 ×17.94，二、三轉約 ×55.80。以角色的轉職階段計算。</li>
+        </ul>
+      </details>
+    </section>
+
+    <section aria-labelledby="incoming-damage">
+      <h2 id="incoming-damage">受傷計算公式</h2>
+      <p class="description">一般攻擊先判定是否無敵或迴避。命中後，先扣護甲，再乘自身與臨時減傷、DEF 減傷，最後才由護盾吸收。</p>
+      <p><strong>一般命中傷害＝（來襲傷害－總護甲）×（1－合計減傷率）× 80 ÷（DEF＋80）</strong></p>
+      <div class="table-scroll" role="region" aria-label="角色受傷的計算順序" tabindex="0">
+        <table aria-label="角色受傷的計算順序">
+          <thead><tr><th scope="col" class="text-cell">步驟</th><th scope="col" class="text-cell">怎麼算</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="text-cell">來襲傷害與護甲</th><td class="text-cell">先套用敵人的虛弱、關卡受傷倍率等適用修正，再直接減去面板護甲和臨時護甲。護甲 18.7 就少算 18.7 點傷害。</td></tr>
+            <tr><th scope="row" class="text-cell">合計減傷</th><td class="text-cell">面板「受到的傷害」已包含自身減傷的換算。自身減傷和臨時減傷各扣一次。例如自身 60%、臨時 50%，剩餘傷害為 40% × 50%＝20%，合計減傷 80%。一般 PvE 上限 85%，特殊格擋可例外。會戰上限 70%。</td></tr>
+            <tr><th scope="row" class="text-cell">DEF</th><td class="text-cell">DEF 減傷率＝DEF ÷（DEF＋80）。它會再從剩餘傷害扣一次。DEF 為 0 或更低時，這一步維持原傷害。</td></tr>
+            <tr><th scope="row" class="text-cell">實際扣血</th><td class="text-cell">先將命中傷害四捨五入，最低算 1 點。若技能觸發完全抵擋，或護盾吸收了整筆傷害，實際扣血可為 0。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>用面板數值算一次</strong>　來襲傷害 1,000，護甲 18.7，自身減傷約 72%，DEF 247，沒有額外增益或護盾。計算是（1,000－18.7）× 0.28 × 80 ÷ 327 ≈ 67.2，約扣 <strong>67 HP</strong>。以面板顯示值估算，實際可能因顯示四捨五入而有差異。</p>
+      <details>
+        <summary>展開減傷算法與特殊傷害</summary>
+        <ul>
+          <li>把裝備、天賦等常駐減傷加總，令 R 為加總的百分點數，例如 +100% 取 R＝100。正值時，自身減傷率＝85% × R ÷（R＋40）。</li>
+          <li>一般臨時減傷先合計，上限 80%，部分格擋可提高這一層的上限。再與自身減傷相乘計算剩餘傷害，最後套用 PvE 或會戰的合計上限。</li>
+          <li>部分關卡機制會跳過迴避、護甲、合計減傷與 DEF，例如舊格拉斯特海姆的鐘聲判定。技能抵擋或護盾仍可能依效果生效。</li>
         </ul>
       </details>
     </section>
