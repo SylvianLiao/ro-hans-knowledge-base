@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>RO-Hans倖存者知識庫</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #10141b;
+      --surface: #191f29;
+      --line: #303946;
+      --text: #edf1f7;
+      --muted: #b4c0d0;
+      --accent: #f0ca87;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      display: grid;
+      grid-template-columns: clamp(5.5rem, 19vw, 11rem) minmax(0, 1fr);
+      gap: 1.4rem;
+      width: min(100% - 2rem, 72rem);
+      margin: 3rem auto 2.5rem;
+      background: var(--background);
+      color: var(--text);
+      font: 1rem/1.65 "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    }
+
+    main { min-width: 0; }
+    header { grid-column: 1 / -1; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(1.85rem, 5vw, 2.65rem); line-height: 1.2; }
+    h2 { font-size: 1.25rem; line-height: 1.4; }
+    h3 { margin: 1rem 0 .4rem; font-size: 1rem; }
+    h2[id], h3[id] { scroll-margin-top: 1rem; }
+    nav {
+      position: sticky;
+      top: 1rem;
+      align-self: start;
+      display: grid;
+      gap: .25rem;
+      padding: .4rem;
+      background: var(--surface);
+      border-radius: .85rem;
+      font-size: .94rem;
+    }
+    nav a { display: block; padding: .45rem .65rem; border-radius: .45rem; color: var(--muted); text-decoration: none; }
+    nav a:hover, nav a:focus-visible { background: var(--line); color: var(--text); }
+    section { margin-bottom: 1rem; padding: 1.45rem; background: var(--surface); border-radius: .85rem; }
+    .description, .note, .source { color: var(--muted); }
+    .description { margin: .35rem 0 .85rem; }
+    .note { margin-top: .9rem; font-size: .9rem; }
+    strong, a { color: var(--accent); }
+    a { text-underline-offset: .2em; }
+    .table-scroll { overflow-x: auto; }
+    .table-scroll:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    th, td { text-align: right; padding: .65rem .7rem; }
+    thead th { color: var(--muted); font-weight: 600; font-size: .9rem; }
+    tbody tr { border-top: 1px solid var(--line); }
+    th:first-child { text-align: left; padding-left: 0; }
+    th:last-child, td:last-child { padding-right: 0; }
+    .text-cell { text-align: left; white-space: normal; min-width: 8rem; }
+    .source { margin-top: .85rem; font-size: .85rem; }
+    section ul { margin: .5rem 0 0; padding-left: 1.45rem; }
+    section li + li { margin-top: .4rem; }
+
+    @media (max-width: 40rem) {
+      body { width: calc(100% - 1rem); gap: .6rem; margin-top: 1.6rem; }
+      nav { padding: .2rem; font-size: .82rem; }
+      nav a { padding: .4rem .3rem; }
+      section { padding: .85rem; }
+      th, td { padding-right: .5rem; padding-left: .5rem; }
+    }
+
+    @media print {
+      :root { print-color-adjust: exact; }
+      body { display: block; width: 100%; margin: 0; }
+      header { margin-bottom: 1rem; }
+      nav { display: none; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>RO-Hans倖存者知識庫</h1>
+  </header>
+  <nav aria-label="篇章目錄">
+    <a href="#refinement">精煉費用</a>
+    <a href="#stars">升星材料</a>
+    <a href="#reroll">洗鍊詞綴</a>
+    <a href="#drop-settings">關卡掉落率</a>
+    <a href="#party">一般遠征組隊</a>
+    <a href="#raid">遠征副本擲骰</a>
+    <a href="#intruders">隱藏 BOSS</a>
+    <a href="#ore-mail">信箱強化材料</a>
+  </nav>
+  <main>
+    <section aria-labelledby="refinement">
+      <h2 id="refinement">精煉到 +8～+10</h2>
+      <p class="description">從 +0 起算。費用單位為卡普拉點數，礦石採礦石商人售價。</p>
+      <div class="table-scroll" role="region" aria-labelledby="refinement" tabindex="0">
+        <table aria-labelledby="refinement">
+          <thead>
+            <tr>
+              <th scope="col">目標</th>
+              <th scope="col">平均手續費</th>
+              <th scope="col">平均礦石費</th>
+              <th scope="col">平均總費用</th>
+              <th scope="col">平均防具件數</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">+8</th><td>45,319</td><td>7,894</td><td><strong>53,213</strong></td><td>5.79</td></tr>
+            <tr><th scope="row">+9</th><td>189,731</td><td>30,478</td><td><strong>220,210</strong></td><td>19.29</td></tr>
+            <tr><th scope="row">+10</th><td>1,006,657</td><td>158,642</td><td><strong>1,165,299</strong></td><td>96.45</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">失敗會摧毀防具和已鑲的卡片。表內費用已計入從 +0 重練的花費，防具本體和卡片另計。各欄分別四捨五入。</p>
+      <p class="note">若每件 +0 防具買價為 10,000 點，含本體的平均成本為 +8 約 11.11 萬點、+9 約 41.31 萬點、+10 約 212.98 萬點。</p>
+      <p class="note">精煉與升星的前四級皆為 100%，第 5～10 級依序為 90%、80%、60%、40%、30%、20%。</p>
+      <p class="source"><a href="https://ro.hans-webgametw.com/build/main-BNOcv2PN.hzb90b1f22.js">HANS 精煉規則與商人售價</a></p>
+    </section>
+
+    <section aria-labelledby="stars">
+      <h2 id="stars">升星到 ★7～★10</h2>
+      <p class="description">從 ★0 起算。表內為平均材料消耗量，已計入掉星後補回的材料。</p>
+      <div class="table-scroll" role="region" aria-labelledby="stars" tabindex="0">
+        <table aria-labelledby="stars">
+          <thead>
+            <tr>
+              <th scope="col">目標</th>
+              <th scope="col">濃縮鋁（個）</th>
+              <th scope="col">高濃縮鋁（個）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">★7</th><td>5.73</td><td>3.75</td></tr>
+            <tr><th scope="row">★8</th><td>6.04</td><td>10.00</td></tr>
+            <tr><th scope="row">★9</th><td>6.75</td><td>27.92</td></tr>
+            <tr><th scope="row">★10</th><td>9.60</td><td>104.58</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">升到 ★1～★5 每次用 1 個濃縮鋁，升到 ★6～★10 每次用 1 個高濃縮鋁。失敗掉 1 星，裝備和卡片會保留。</p>
+      <p class="note">若防具已經 ★7，升到 ★10 平均還需 <strong>3.87 個濃縮鋁</strong>與 <strong>100.83 個高濃縮鋁</strong>。</p>
+      <p class="source"><a href="https://ro.hans-webgametw.com/build/main-BNOcv2PN.hzb90b1f22.js">HANS 升星規則</a></p>
+    </section>
+
+    <section aria-labelledby="reroll">
+      <h2 id="reroll">傳說裝備洗鍊</h2>
+      <p class="description">鐵匠的「升星／洗鍊」可重抽傳說裝備的一條詞綴。一般屬性依原詞條的類別決定候選，技能傷害則看角色職業、裝備種類和 Tier（階級）。其他詞條保留。</p>
+
+      <h3 id="reroll-stats">一般屬性</h3>
+      <div class="table-scroll" role="region" aria-labelledby="reroll-stats" tabindex="0">
+        <table aria-labelledby="reroll-stats">
+          <thead><tr><th scope="col">原詞條</th><th scope="col" class="text-cell">可洗出的同類屬性</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="text-cell">STR、AGI、VIT、INT、DEX、LUK</th><td class="text-cell">從其他主屬性中抽選，排除同件裝備其他詞條已有的主屬性。</td></tr>
+            <tr><th scope="row" class="text-cell">暴擊率、冷卻、範圍、穿透率</th><td class="text-cell">從同組的其他屬性抽選。公開詞條表只在身體防具、弓、手槍、來福槍、霰彈槍、風魔飛鏢、杖和樂器的候選中加入穿透率。</td></tr>
+            <tr><th scope="row" class="text-cell">最大 HP、護甲、移速、迴避（Flee）</th><td class="text-cell">從同組的另外三項抽選。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">例如裝備已有 STR、DEX，洗 STR 會在 AGI、VIT、INT、LUK 中抽選。各職業共用這些候選，數值依裝備 Tier 計算。</p>
+      <p class="note"><strong>帶 ★ 的天生屬性</strong>會保留，鐵匠的洗鍊清單只列出可重抽的詞綴。例如裝備有 <strong>★ +12 INT、★ +12 LUK</strong>，另有隨機詞綴 <strong>+12 DEX、+12 AGI</strong>，洗 AGI 會排除原本的 AGI 和隨機詞綴 DEX。按公開程式的資料結構推斷，候選是 <strong>STR、VIT、INT、LUK</strong>。若洗到 INT，裝備就會同時保有天生 INT 和新洗出的 INT。實際抽選由伺服器執行，天生屬性與洗鍊結果能否重複尚未實測。</p>
+
+      <h3 id="reroll-skills">技能詞綴的洗鍊候選</h3>
+      <p class="description">鐵匠的「升星／洗鍊 → 洗鍊（傳說）」可以重抽技能傷害詞綴。選定後，原技能會從候選排除，其他詞條保留。新技能的基礎傷害加成重抽 <strong>+10%～20%</strong>，升星與精煉後的顯示值可能更高。沒有其他候選時無法洗鍊。</p>
+      <div class="table-scroll" role="region" aria-labelledby="reroll-skills" tabindex="0">
+        <table aria-labelledby="reroll-skills">
+          <thead><tr><th scope="col">裝備或角色條件</th><th scope="col" class="text-cell">公開候選程式的規則</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="text-cell">T1～T2</th><td class="text-cell">優先取角色所屬的一轉職業。如果裝備排除該職業系，候選改用裝備可用職業對應的一轉。低階的拳刃、書、拳套、樂器、鞭子等二轉專用裝備也照此往回對應一轉。</td></tr>
+            <tr><th scope="row" class="text-cell">T3 以上的通用裝備</th><td class="text-cell">從角色的一轉職業往下找可用的二轉分支。通用裝備可同時納入同系的兩條二轉分支，例如魔法師系同時包含巫師與賢者。</td></tr>
+            <tr><th scope="row" class="text-cell">T3 以上的限職裝備</th><td class="text-cell">裝備只列二轉職業時，採裝備列出的二轉職業。其他限職裝備先從角色職業系挑符合的二轉。若沒有符合的二轉，會用符合的一轉，或改從裝備允許的職業系找候選。</td></tr>
+            <tr><th scope="row" class="text-cell">忍者、神槍手</th><td class="text-cell">這兩系沒有二轉。符合裝備職業條件時，T3 以上仍可使用一轉技能候選。</td></tr>
+            <tr><th scope="row" class="text-cell">三轉角色</th><td class="text-cell">鐵匠洗鍊仍依二轉候選規則處理。符合裝備限制時，新取得的 T3 以上傳說裝備還可能產生角色自己的三轉技能詞綴。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>候選限遊戲判定為物理、魔法或混合傷害的技能。純增益與純控制技能會排除，冰凍術也固定排除。</li>
+        <li>雙手武器排除需要盾牌的技能。盾牌排除弓箭手、獵人和神槍手的技能。裝備是武器時，還會檢查技能的武器種類限制。</li>
+        <li>每次花費 <strong>11,600 卡普拉點數與 1 顆礦石</strong>。武器優先用鈽鐳礦石，防具與飾品優先用鈣礦石，缺少優先材料時可用另一種。</li>
+      </ul>
+      <p class="note">舊裝備可能保留現在洗不到的技能詞綴。遊戲會保留 T3 以上既有的一轉詞綴。其他已不符合裝備規則的舊技能可能在存檔或領信時由系統換成合格技能，傷害百分比保留。沒有技能可換時，該條詞綴可能移除。</p>
+      <p class="note">鐵匠把角色、裝備與選定的詞條交給伺服器抽選。公開程式和遊戲內說明能核對候選條件，各候選的實際抽選權重尚未確認。</p>
+
+      <h3 id="reroll-skill-examples">摩菲斯臂環的候選範例</h3>
+      <p class="description">咒術士洗沒有職業限制的 T8 摩菲斯臂環，公開候選池包含巫師 6 招和賢者 5 招。這 11 招還要扣除原詞條。例如原本是暴風雪，就有另 10 招可換。</p>
+      <div class="table-scroll" role="region" aria-labelledby="reroll-skill-examples" tabindex="0">
+        <table aria-labelledby="reroll-skill-examples">
+          <thead><tr><th scope="col">二轉分支</th><th scope="col" class="text-cell">公開候選技能</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">巫師</th><td class="text-cell">隕石術、火柱攻擊、霜凍之術、暴風雪、雷鳴術、怒雷強擊</td></tr>
+            <tr><th scope="row">賢者</th><td class="text-cell">火元素領域、水元素領域、地震術、崩裂術、隨機技能</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">低階範例。魔法師洗 T1～T2 可用杖上的火箭術傷害，其他候選為冰箭術、雷擊術、聖靈召喚、心靈爆破、火焰之壁、火狩和雷爆術。</p>
+
+      <h3 id="reroll-skill-gs">技能詞綴怎麼計入 GS</h3>
+      <p class="description">技能詞綴的 GS 依角色實際採用的職業及其前置職業的傷害技能清單計分。咒術士的路線是魔法師 → 巫師 → 咒術士，因此暴風雪計分，賢者的水元素領域即使洗得到，這條對咒術士仍是 <strong>0 GS</strong>。</p>
+      <p>技能符合時，該條先算 <strong>傷害加成的小數 × 60</strong>，精煉與升星倍率也會乘在這一項上，再併入整件裝備取整。未精煉、未升星的暴風雪傷害 +18% 會加 10.8 分。部分雙手武器的整件分數還有額外倍率。</p>
+      <p class="note">實例。兩件 T8 摩菲斯臂環換算為 ★0 並拔卡後，共同項目都是 128 GS。暴風雪那件再加 AGI 12、最大 HP 10、暴風雪 10.8，合計 160.8，畫面顯示 <strong>161</strong>。水元素領域那件再加 DEX 20、迴避 17.6，合計 165.6，畫面顯示 <strong>166</strong>。兩件的分差可由其他詞綴解釋。</p>
+      <p class="source"><a href="https://ro.hans-webgametw.com/build/main-BNOcv2PN.hzb375c1d2.js">HANS 洗鍊說明、鐵匠結算呼叫與 GS 公式</a> · <a href="https://ro.hans-webgametw.com/build/soul_linker-DllBVIRO.hzffce8ada.js">公開職業、裝備與技能候選程式</a></p>
+    </section>
+
+    <section aria-labelledby="drop-settings">
+      <h2 id="drop-settings">關卡掉落率</h2>
+      <p class="description">刷小王或最終王（MVP）的裝備時，先看關卡參數下方的「掉寶 ×N」。</p>
+      <div class="table-scroll" role="region" aria-labelledby="drop-settings" tabindex="0">
+        <table aria-labelledby="drop-settings">
+          <thead><tr><th scope="col">畫面顯示</th><th scope="col" class="text-cell">程式用途</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">掉寶 ×N</th><td class="text-cell">小王與 MVP 的裝備掉落倍率，最高 <strong>×12.5</strong>。乘在被輪到的品項的基礎判定率上。王掉出一件後，就停止判定剩下的品項。</td></tr>
+            <tr><th scope="row">裝備 ×N</th><td class="text-cell">一般怪和菁英怪的裝備掉落倍率，最高 <strong>×20</strong>。</td></tr>
+            <tr><th scope="row">傳說率</th><td class="text-cell">該關卡每件已掉落裝備成為傳說的基準估算。首領另有最低品質，本局尋寶率也會影響實際品質。當滑桿讓一般怪理論掉落件數大增時，畫面上的單件傳說率可能下降。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>怎麼調滑桿</h3>
+      <p>若目標是讓王掉裝，HP、傷害先留 100%，刷關等級留 Lv 1。敵人數量、速度、事件都調到 2,000% 時，首領掉寶約 <strong>×3.54</strong>。清怪吃力時，可把數量降回 100%，保留速度與事件，首領掉寶仍約 <strong>×2.32</strong>。一般遠征的王照關卡排程出現，事件數量主要增加菁英和怪潮。</p>
+      <p class="note">例如某品項基礎判定率 8.3%，掉寶 ×3.54 時，被輪到的成功率約為 29.4%。指定裝備的單次擊殺取得率還要看前面的品項有沒有先判定成功。</p>
+      <h3 id="baphomet">迷宮森林巴風特範例</h3>
+      <p class="description">以本局尋寶率 +0% 估算，每列都是成功擊殺一次的機率。</p>
+      <div class="table-scroll" role="region" aria-labelledby="baphomet" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">設定</th><th scope="col">首領掉寶</th><th scope="col">任一裝備</th><th scope="col">任一傳說裝備</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">五個滑桿 500%、刷關 Lv 5</th><td>×3.88</td><td>95.6%</td><td><strong>20.6%</strong></td></tr>
+            <tr><th scope="row">五個滑桿 1,000%、刷關 Lv 10</th><td>×6.97</td><td>99.9%</td><td>19.2%</td></tr>
+            <tr><th scope="row">五個滑桿 2,000%、刷關 Lv 20</th><td>×12.50</td><td>100%</td><td>11.1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source"><a href="https://ro.hans-webgametw.com/build/main-BNOcv2PN.hzaa9dc17e.js">關卡參數與掉落公式</a> · <a href="https://ro.hans-webgametw.com/build/soul_linker-DllBVIRO.hz91e234cd.js">裝備品質與各怪物掉落表</a></p>
+    </section>
+
+    <section aria-labelledby="party">
+      <h2 id="party">一般遠征組隊</h2>
+      <p class="description">同關卡、同難度下，組隊人數不會增加單次擊殺的裝備或卡片掉率。</p>
+      <ul>
+        <li>2 人的一般怪基礎生怪倍率為 <strong>×2.4</strong>，3 人為 <strong>×3</strong>。清得動就有更多次掉落判定。</li>
+        <li>一般怪裝備每場上限為 <strong>100 件 × 人數</strong>，全隊共用。首領裝備、卡片與寵物蛋在這個上限之外。</li>
+        <li>小王與 MVP 每次擊殺仍按同一套公式判定。有掉落時，隊員再擲骰分配。</li>
+      </ul>
+      <p class="source"><a href="https://ro.hans-webgametw.com/build/main-BNOcv2PN.hz1443a092.js">組隊生怪、裝備上限與掉落程式</a></p>
+    </section>
+
+    <section aria-labelledby="raid">
+      <h2 id="raid">6～30 人遠征副本掉落與擲骰</h2>
+      <p class="description">尾王與指定精英／中王掉的副本品級裝備由全團擲骰。一般小怪在各玩家的畫面生成、掉落，由該玩家自行撿取，離開時結算。小怪裝備的 Tier 跟副本相同，詞綴是一般品級。</p>
+      <p>尾王的裝備件數是全團共用。前七個副本按<strong>人數 × 0.6</strong>無條件進位，封印神殿按<strong>人數 × 0.75</strong>無條件進位。以 10 人為例，分別是 6 件與 8 件，精英及中王另計。公開說明列出的副本王卡掉率為 20%～35%，部分精英的卡片掉率為 8%。</p>
+      <h3>擲骰與領取</h3>
+      <ul>
+        <li>在場活動累計至少 <strong>60 秒</strong>，擲骰當下仍連線。移動或攻擊都算活動，傷害排名不影響資格。</li>
+        <li>每件有 <strong>20 秒</strong>選需要、貪婪或放棄。需要優先於貪婪，同類比 1～100 點，同點者重擲。遊戲說明列出的 +20 條件是職業能裝備該武器，且選了需要。</li>
+        <li>逾時通常視為放棄。整件都沒人選需要或貪婪時，仍在線且沒按的人會一起擲。</li>
+        <li>擲中的副本品級裝備至少優良，可以交易，由信箱領取。帳號首通且符合領獎資格時，另寄一件隨機的綁帳傳說副本裝備。</li>
+      </ul>
+      <h3>卡片結果出現 +20</h3>
+      <p>副本後端決定骰點、加成與得主，前端顯示回傳結果。<code>72+20</code> 表示原骰 72、加成 20、總分 92。卡片的加分條件未公開，現有資料也無法確認加分是否依傷害貢獻。</p>
+      <p class="note">右側簡略結果會把得主名字和最高總點數的紀錄放在同一行。當需要優先於貪婪時，那筆點數可能屬於另一人。</p>
+      <p class="source"><a href="https://ro.hans-webgametw.com/build/main-BNOcv2PN.hz1443a092.js">遠征副本獎勵說明、擲骰介面與結果程式</a></p>
+    </section>
+
+    <section aria-labelledby="intruders">
+      <h2 id="intruders">隱藏 BOSS（闖入者）</h2>
+      <p class="description">伺服器在每場開局擲一次，四個關卡的出現機率都是 10%。出場時間以局內計時為準。</p>
+      <div class="table-scroll" role="region" aria-labelledby="intruders" tabindex="0">
+        <table aria-labelledby="intruders">
+          <thead><tr><th scope="col">關卡</th><th scope="col" class="text-cell">隱藏 BOSS</th><th scope="col">出現機率</th><th scope="col">出場時間</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">聖誕節</th><td class="text-cell">冰暴騎士</td><td>10%</td><td>7:10</td></tr>
+            <tr><th scope="row">元宵燈會</th><td class="text-cell">墨蛇君</td><td>10%</td><td>8:00</td></tr>
+            <tr><th scope="row">深淵之湖</th><td class="text-cell">水晶龍</td><td>10%</td><td>8:00</td></tr>
+            <tr><th scope="row">尼芙菲姆原野</th><td class="text-cell">墮落大神官 悉潘</td><td>10%</td><td>8:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source"><a href="https://ro.hans-webgametw.com/build/main-BNOcv2PN.hz1443a092.js">HANS 闖入者出現機率說明</a> · <a href="https://ro.hans-webgametw.com/build/soul_linker-DllBVIRO.hz91e234cd.js">關卡出場排程</a></p>
+    </section>
+
+    <section aria-labelledby="ore-mail">
+      <h2 id="ore-mail">信箱收到的進階精煉材料</h2>
+      <p class="description">一般遠征在結算時，由伺服器計算並寄出「遠征掉落：進階精煉材料」。難度與周目會影響材料收益，組隊人數是否直接影響發放仍未確認。</p>
+      <div class="table-scroll" role="region" aria-labelledby="ore-mail" tabindex="0">
+        <table aria-labelledby="ore-mail">
+          <thead><tr><th scope="col">材料</th><th scope="col" class="text-cell">來源</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">濃縮神之金屬／濃縮鋁</th><td class="text-cell">一般怪，含菁英</td></tr>
+            <tr><th scope="row">高濃縮神之金屬／高濃縮鋁</th><td class="text-cell">小王</td></tr>
+            <tr><th scope="row">鈽鐳礦石／鈣礦石</th><td class="text-cell">打倒 MVP 並通關後有機會收到</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 id="ore-mail-reroll">鈽鐳礦石／鈣礦石的發放</h3>
+      <ul>
+        <li>打倒尾王（MVP）並通關後，由伺服器在結算時抽選。抽中才會寄進「遠征掉落：進階精煉材料」的信件。訪客無法取得。</li>
+        <li>兩種合計，遊戲內說明估計一周目平均約 <strong>10 場出 1 顆</strong>，較高周目最多約 <strong>6 場出 1 顆</strong>。這是平均取得頻率，是否有固定場次保底尚未確認。</li>
+        <li>抽中後，鈽鐳礦石與鈣礦石各有 <strong>50%</strong> 機會。公開前端沒有列出逐難度、逐周目的精確機率，組隊人數是否直接增加機率也尚未確認。</li>
+      </ul>
+      <p class="note">第一章二～六周目的材料倍率依序為 ×1.5、×3、×4、×5、×6。第二章一～六周目為 ×3、×4、×5、×6、×7、×8。這是進階精煉材料的整體倍率說明。若組隊讓你能穩定通關更高難度或周目，材料收益可以因此提高。</p>
+      <p class="note">6～30 人遠征副本的材料屬於每位符合資格玩家的通關獎勵，和王裝擲骰分開。領獎須在場活動至少 60 秒，且沒有中途主動離開。</p>
+      <p class="source"><a href="https://ro.hans-webgametw.com/build/main-BNOcv2PN.hzb375c1d2.js">HANS 遊戲內材料發放說明</a> · <a href="https://ro.hans-webgametw.com/build/main-BNOcv2PN.hz1443a092.js">周目倍率與副本獎勵</a></p>
+    </section>
+  </main>
+</body>
+</html>
