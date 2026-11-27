@@ -321,19 +321,23 @@
             </tr>
             <tr>
               <th scope="row" class="text-cell">其他倍率</th>
-              <td class="text-cell">
-                <ul>
-                  <li><strong>角色與局內條件</strong>　職業固定倍率、局內每級 +3%（Lv11 為 ×1.30）、暫時傷害增益、士氣、祝福、低血量或站定增傷。</li>
-                  <li><strong>目標與技能條件</strong>　對首領／菁英及首領／不死系的增傷、標記或中毒等易傷、特定技能對冰凍或石化的加成、敵人格擋減傷。兩種首領增傷都符合時各乘一次。</li>
-                  <li><strong>爆擊與浮動</strong>　爆擊基本 ×1.60，會受額外爆擊傷害與溢出的爆擊率影響。一般單段另乘 ×0.90～1.10。</li>
-                </ul>
-              </td>
+              <td class="text-cell"><strong>角色與局內倍率 × 目標與技能倍率 × 爆擊倍率 × 傷害浮動</strong>。未觸發的倍率用 ×1。</td>
             </tr>
           </tbody>
         </table>
       </div>
+      <h3 id="damage-other-multipliers">其他倍率怎麼相乘</h3>
+      <div class="table-scroll" role="region" aria-labelledby="damage-other-multipliers" tabindex="0">
+        <table aria-labelledby="damage-other-multipliers">
+          <thead><tr><th scope="col" class="text-cell">項目</th><th scope="col" class="text-cell">算法</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="text-cell">角色與局內條件</th><td class="text-cell">職業固定倍率 × [1＋3% ×（局內等級－1）]，再各乘暫時傷害增益、士氣、祝福、低血量與站定增傷中本段有生效的倍率。例如士氣 +20% 就乘 1.20。</td></tr>
+            <tr><th scope="row" class="text-cell">目標與技能條件</th><td class="text-cell">符合的增傷或易傷各乘（1＋該項加成），例如首領／菁英、首領／不死系、標記、中毒易傷、冰凍或石化相關加成。兩種首領增傷同時符合就各乘一次。敵人格擋則乘（1－格擋減傷率）。</td></tr>
+            <tr><th scope="row" class="text-cell">爆擊與浮動</th><td class="text-cell">未爆擊乘 1。爆擊時先把基本 1.60、額外爆傷和爆擊率溢出的加成相加，作為爆擊倍率。一般 PvE 每溢出 1 個百分點加 0.05。無論是否爆擊，一般命中每段另乘一次 0.90～1.10 的隨機浮動。</td></tr>
+          </tbody>
+        </table>
+      </div>
       <p class="note">以上用於一般直接命中。技能特有效果（如三導管共用加成）和持續傷害可能另有算法。</p>
-      <p><strong>咒術師例子</strong>　已算入威力與增傷的一段法術為 1,000，套用職業 ×1.26 和局內 Lv11 的 ×1.30，結果是 <strong>1,638</strong>，再看爆擊與浮動。</p>
       <details>
         <summary>展開精確倍率</summary>
         <ul>
@@ -343,6 +347,31 @@
           <li>例如 MATK 300 時，一轉威力約 ×17.94，二、三轉約 ×55.80。以角色的轉職階段計算。</li>
         </ul>
       </details>
+
+      <h3 id="damage-example">完整算例｜咒術士的冰箭術</h3>
+      <p class="description">假設一名咒術士在一般 PvE 用 Lv1 冰箭術打中一隻受標記的一般怪。這裡算其中一支冰箭的傷害。</p>
+      <div class="table-scroll" role="region" aria-label="冰箭術算例的假設數值" tabindex="0">
+        <table aria-label="冰箭術算例的假設數值">
+          <thead><tr><th scope="col" class="text-cell">項目</th><th scope="col" class="text-cell">假設數值</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="text-cell">技能與角色</th><td class="text-cell">Lv1 冰箭術的單段基礎傷害取 20 作示範。手動 INT 80，裝備給 INT +10，另有基礎 MATK 30。局內等級 Lv11。</td></tr>
+            <tr><th scope="row" class="text-cell">增傷與狀態</th><td class="text-cell">通用傷害 +30%。裝備冰箭術傷害 +20%，局內選卡另給冰箭術傷害 +20%。暫時傷害增益 +10%、士氣 +20%。目標的標記使其多受 20% 傷害。其餘條件倍率為 ×1。</td></tr>
+            <tr><th scope="row" class="text-cell">爆擊與浮動</th><td class="text-cell">有效爆擊率 120%，額外爆傷 +40 個百分點（倍率加 0.40）。這一支冰箭爆擊，傷害浮動假設抽到 +5%。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-scroll" role="region" aria-label="冰箭術算例的計算步驟" tabindex="0">
+        <table aria-label="冰箭術算例的計算步驟">
+          <thead><tr><th scope="col" class="text-cell">步驟</th><th scope="col" class="text-cell">代入數值</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="text-cell">單段基礎傷害</th><td class="text-cell">20</td></tr>
+            <tr><th scope="row" class="text-cell">威力倍率</th><td class="text-cell">MATK＝30＋3 ×（80＋10）＝300。咒術士是三轉，以 300 ÷ 15.46 代入，兩個候選倍率約為 55.8020 和 26.9172，取較大的 <strong>×55.8020</strong>。</td></tr>
+            <tr><th scope="row" class="text-cell">增傷倍率</th><td class="text-cell">通用傷害 ×1.30 × [1＋20%＋20%]＝<strong>×1.82</strong>。</td></tr>
+            <tr><th scope="row" class="text-cell">其他倍率</th><td class="text-cell">角色與局內＝咒術士 1.26 × 局內 Lv11 的 1.30 × 暫時增益 1.10 × 士氣 1.20＝2.16216。目標標記 ×1.20。爆擊倍率＝1.60＋0.40＋20 × 0.05＝3.00，再乘浮動 1.05。合計 2.16216 × 1.20 × 3.00 × 1.05 ≈ <strong>×8.17296</strong>。</td></tr>
+            <tr><th scope="row" class="text-cell">最後傷害</th><td class="text-cell">20 × 55.8020 × 1.82 × 8.17296 ≈ 16,600.87。用未捨入的倍率計算，最後四捨五入為 <strong>16,601 傷害</strong>。</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section aria-labelledby="incoming-damage">
