@@ -306,9 +306,9 @@
     <section aria-labelledby="damage">
       <h2 id="damage">傷害計算公式</h2>
       <p class="description">先用攻擊力算出威力倍率，再套上技能增傷、局內等級和爆擊等倍率。多段技能會逐段計算。</p>
-      <p><strong>單段傷害 ≈ 技能單段基礎傷害 × 威力倍率 × 增傷倍率 × 其他倍率</strong></p>
-      <div class="table-scroll" role="region" aria-label="單段傷害的三組倍率" tabindex="0">
-        <table aria-label="單段傷害的三組倍率">
+      <p><strong>單段傷害 ≈ 技能單段基礎傷害 × 威力倍率 × 增傷倍率 × 其他倍率 × 王卡條件倍率</strong></p>
+      <div class="table-scroll" role="region" aria-label="單段傷害的倍率" tabindex="0">
+        <table aria-label="單段傷害的倍率">
           <thead><tr><th scope="col" class="text-cell">倍率</th><th scope="col" class="text-cell">包含哪些項目</th></tr></thead>
           <tbody>
             <tr>
@@ -322,6 +322,10 @@
             <tr>
               <th scope="row" class="text-cell">其他倍率</th>
               <td class="text-cell"><strong>角色與局內倍率 × 目標與技能倍率 × 爆擊倍率 × 傷害浮動</strong>。未觸發的倍率用 ×1。</td>
+            </tr>
+            <tr>
+              <th scope="row" class="text-cell">王卡條件倍率</th>
+              <td class="text-cell">龍鱗、收割等符合條件時再各乘一次。濺射、連鎖、反擊等造成額外傷害，另計入總輸出。詳見<a href="#damage-boss-cards">王卡怎麼改變輸出</a>。</td>
             </tr>
           </tbody>
         </table>
@@ -372,11 +376,45 @@
           </tbody>
         </table>
       </div>
+
+      <h3 id="damage-boss-cards">王卡怎麼改變輸出</h3>
+      <p class="description">同一王卡的專屬效果只取已裝備的最高版本。不同王卡各自判定。下表數值由普通版至最高效果版本，常駐詞條仍依原本的傷害分類結算。</p>
+      <div class="table-scroll" role="region" aria-label="王卡的單段傷害倍率" tabindex="0">
+        <table aria-label="王卡的單段傷害倍率">
+          <thead><tr><th scope="col" class="text-cell">王卡效果</th><th scope="col" class="text-cell">單段傷害怎麼算</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="text-cell">龍鱗｜尼德霍格之影</th><td class="text-cell">自身 HP 高於 80% 時，另乘 <strong>×1.08～1.128</strong>。</td></tr>
+            <tr><th scope="row" class="text-cell">收割｜死神安庫</th><td class="text-cell">命中前目標 HP 低於 15%，頭目另乘 <strong>×1.30～1.48</strong>，其他目標另乘 <strong>×2.00～2.60</strong>。把目標打進門檻的那一擊仍用原倍率。</td></tr>
+            <tr><th scope="row" class="text-cell">掠奪／英靈審判</th><td class="text-cell">掠奪在擊殺頭目或菁英後 12 秒內另乘 ×1.20～1.32。英靈審判每擊殺 25 隻敵人發動，接著 8 秒內另乘 ×1.10～1.16。</td></tr>
+            <tr><th scope="row" class="text-cell">猛虎撲擊／無念無想</th><td class="text-cell">猛虎撲擊在連續移動 2 秒且冷卻完成後，下次符合條件的命中另乘 ×2.00～2.60。無念無想依自身每已損失 10% HP 加 3%～4.8%，先把比例加總，再乘一次，最高 ×1.27～1.432。</td></tr>
+            <tr><th scope="row" class="text-cell">冰封／死之烙印</th><td class="text-cell">冰封對已冰凍的目標另乘 ×1.30～1.48。死之烙印對正在燃燒的目標另乘 ×1.10～1.16，並使燃燒每跳可以爆擊。</td></tr>
+            <tr><th scope="row" class="text-cell">永夜／九尾解放</th><td class="text-cell">永夜只對自己標記的目標另乘 ×1.25～1.40，與蘭特克力斯成套時改為 ×1.35～1.56。九尾解放在成功閃避後的效果期間另乘 ×1.10～1.16，與元靈武士成套時改為 ×1.15～1.24。</td></tr>
+            <tr><th scope="row" class="text-cell">詛咒刻印</th><td class="text-cell">命中頭目或不死系後疊 1 層，最多 5 層，持續 5 秒。下一擊乘（1＋每層 2%～3.2% × 目前層數）。滿層另乘 ×1.10～1.16。</td></tr>
+            <tr><th scope="row" class="text-cell">墮落祈禱</th><td class="text-cell">+20%～32% 加進既有的<strong>低血量增傷</strong>，符合低血量條件時整組乘一次。一般以自身 HP 低於 40% 判定。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong>打王例子</strong>　若這一下原本打 100,000，自身 HP 高過 80%、王的 HP 低於 15%，同時觸發副本版龍鱗和收割後，100,000 × 1.128 × 1.48＝<strong>166,944</strong>。</p>
+      <details>
+        <summary>展開追擊、燃燒和施放頻率</summary>
+        <div class="table-scroll" role="region" aria-label="王卡追擊與技能施放" tabindex="0">
+          <table aria-label="王卡追擊與技能施放">
+            <thead><tr><th scope="col" class="text-cell">效果類型</th><th scope="col" class="text-cell">來源與算法</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="text-cell">以這一下傷害為基數</th><td class="text-cell">猛虎撲擊的震盪、蝙蝠群、雷鳴、惡魔之鐮、永夜擴散、地獄火柱和狐火，按觸發那一擊已算出的傷害乘卡片比例，對各自的目標另外扣血。</td></tr>
+              <tr><th scope="row" class="text-cell">以平均單段傷害為基數</th><td class="text-cell">隕石、聖誕襪的炸彈、冰封碎裂、水漫金山、龍息反擊、英靈審判的槍擊、冰晶護甲碎裂、八爪纏繞、重生之怒，用近期單段命中的加權平均乘卡片倍率。</td></tr>
+              <tr><th scope="row" class="text-cell">燃燒與持續傷害</th><td class="text-cell">蛇咒、烈焰之魂和地獄火柱的點燃，依觸發命中傷害建立燃燒。裝備死之烙印時，燃燒每跳可用角色爆擊率和爆擊傷害另行判定。</td></tr>
+              <tr><th scope="row" class="text-cell">追加施放或改冷卻</th><td class="text-cell">九命提供週期性的保證雙重詠唱，操線人偶在普攻命中時有機會免費施放已學技能。蠅王之觸在效果可用時將下一個施放技能的冷卻減半。這些效果會改變一段時間內的施放次數。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">追擊等直接扣血的額外傷害，已用觸發命中或平均命中作為基數，因此不再重套一整套角色增傷、不另擲一次爆擊。若造成擊殺，仍會進入擊殺判定。額外施放與燃燒各有自己的計算流程。</p>
+      </details>
     </section>
 
     <section aria-labelledby="incoming-damage">
       <h2 id="incoming-damage">受傷計算公式</h2>
-      <p class="description">一般攻擊先判定是否無敵或迴避。命中後，先扣護甲，再乘自身與臨時減傷、DEF 減傷，最後才由護盾吸收。</p>
+      <p class="description">一般攻擊先判定是否無敵或迴避。命中後先扣護甲，套用合計減傷與 DEF，再判定王卡的格擋、額外減傷、護盾與保命效果，最後結算實際扣血。</p>
       <p><strong>一般命中傷害＝（來襲傷害－總護甲）×（1－合計減傷率）× 80 ÷（DEF＋80）</strong></p>
       <div class="table-scroll" role="region" aria-label="角色受傷的計算順序" tabindex="0">
         <table aria-label="角色受傷的計算順序">
@@ -385,11 +423,26 @@
             <tr><th scope="row" class="text-cell">來襲傷害與護甲</th><td class="text-cell">先套用敵人的虛弱、關卡受傷倍率等適用修正，再直接減去面板護甲和臨時護甲。護甲 18.7 就少算 18.7 點傷害。</td></tr>
             <tr><th scope="row" class="text-cell">合計減傷</th><td class="text-cell">面板「受到的傷害」已包含自身減傷的換算。自身減傷和臨時減傷各扣一次。例如自身 60%、臨時 50%，剩餘傷害為 40% × 50%＝20%，合計減傷 80%。一般 PvE 上限 85%，特殊格擋可例外。會戰上限 70%。</td></tr>
             <tr><th scope="row" class="text-cell">DEF</th><td class="text-cell">DEF 減傷率＝DEF ÷（DEF＋80）。它會再從剩餘傷害扣一次。DEF 為 0 或更低時，這一步維持原傷害。</td></tr>
-            <tr><th scope="row" class="text-cell">實際扣血</th><td class="text-cell">先將命中傷害四捨五入，最低算 1 點。若技能觸發完全抵擋，或護盾吸收了整筆傷害，實際扣血可為 0。</td></tr>
+            <tr><th scope="row" class="text-cell">王卡與實際扣血</th><td class="text-cell">先將命中傷害四捨五入，最低算 1 點，再套用下面的<a href="#incoming-boss-cards">王卡受擊效果</a>。完全格擋或護盾吸收整筆傷害時，實際可扣 0 HP。</td></tr>
           </tbody>
         </table>
       </div>
       <p><strong>用面板數值算一次</strong>　來襲傷害 1,000，護甲 18.7，自身減傷約 72%，DEF 247，沒有額外增益或護盾。計算是（1,000－18.7）× 0.28 × 80 ÷ 327 ≈ 67.2，約扣 <strong>67 HP</strong>。以面板顯示值估算，實際可能因顯示四捨五入而有差異。</p>
+      <h3 id="incoming-boss-cards">王卡怎麼改變實際扣血</h3>
+      <div class="table-scroll" role="region" aria-labelledby="incoming-boss-cards" tabindex="0">
+        <table aria-labelledby="incoming-boss-cards">
+          <thead><tr><th scope="col" class="text-cell">判定順序</th><th scope="col" class="text-cell">王卡效果</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="text-cell">1. 完全格擋</th><td class="text-cell"><strong>金甲｜黃金蟲</strong>。效果可用時把這次傷害歸零，每 8 秒可擋一次。攻擊者存在時，按進入金甲判定的傷害反彈 ×3.00～4.80。</td></tr>
+            <tr><th scope="row" class="text-cell">2. 王卡額外減傷</th><td class="text-cell"><strong>龍鱗｜尼德霍格之影</strong>在受擊前自身 HP 高於 80% 時，剩餘傷害另乘 0.85～0.76。<strong>英雄的意志｜獸人英雄</strong>在效果已生效時另乘 0.75～0.60。兩者各乘一次，接著四捨五入，最低 1 點。這一步在一般減傷上限結算後。</td></tr>
+            <tr><th scope="row" class="text-cell">3. 護盾吸收</th><td class="text-cell"><strong>水漫金山｜白素貞</strong>檢查這一擊是否會讓 HP 低於 50%，冷卻完成時立即產生最大 HP 的 25%～40% 護盾，這一擊就能吸收。<strong>冰晶護甲｜水晶龍</strong>每 12 秒補一次最大 HP 的 8%～12.8% 護盾，已有更厚的盾時保留較高值。水盾先吸收，再用冰晶護盾。</td></tr>
+            <tr><th scope="row" class="text-cell">4. 低血量與致死</th><td class="text-cell">王卡護盾吸收後仍有傷害，若預估 HP 低於 40%，可啟動<strong>英雄的意志</strong>，減傷從下一擊開始，並持續回復。若這一擊會致死、受擊前 HP 大於 1，<strong>果凍彈跳｜波利之王</strong>可保留至少 1 HP，並無敵 1.5 秒，冷卻 90 秒。</td></tr>
+            <tr><th scope="row" class="text-cell">5. 後續扣血或復活</th><td class="text-cell">其他職業保命效果與一般吸收盾仍可影響最後扣血。<strong>重生之怒｜俄塞里斯</strong>在每場第一次消耗自身復活次數時給 3 秒無敵，並造成範圍反擊。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong>以龍鱗接續上面的算例</strong>　原本算出 67 點命中傷害。若受擊前 HP 高於 80%，副本版龍鱗再乘 0.76，四捨五入後約扣 <strong>51 HP</strong>。若金甲先擋住，這一擊扣 0 HP。</p>
+      <p class="note">蝙蝠群、蟲后與聖誕襪可回復 HP。墨汁、龍息反擊與八爪纏繞在受擊時可發動控制或反擊。它們各自影響後續生存或輸出。</p>
       <details>
         <summary>展開減傷算法與特殊傷害</summary>
         <ul>
