@@ -14,6 +14,7 @@
       --text: #edf1f7;
       --muted: #b4c0d0;
       --accent: #f0ca87;
+      --heading: #b9d6ff;
     }
 
     * { box-sizing: border-box; }
@@ -31,11 +32,13 @@
 
     main { min-width: 0; }
     header { grid-column: 1 / -1; }
-    h1, h2, h3, p { margin: 0; }
-    h1 { font-size: clamp(1.85rem, 5vw, 2.65rem); line-height: 1.2; }
-    h2 { font-size: 1.25rem; line-height: 1.4; }
-    h3 { margin: 1rem 0 .4rem; font-size: 1rem; }
-    h2[id], h3[id] { scroll-margin-top: 1rem; }
+    h1, h2, h3, h4, p { margin: 0; }
+    h1 { color: var(--heading); font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.2; }
+    h2 { color: var(--accent); font-size: 1.55rem; line-height: 1.35; }
+    h3 { margin: 1.15rem 0 .45rem; color: var(--heading); font-size: 1.3rem; line-height: 1.4; }
+    h4, summary { color: var(--heading); font-size: 1.16rem; font-weight: 650; line-height: 1.4; }
+    h4 { margin: 1rem 0 .4rem; }
+    h2[id], h3[id], h4[id] { scroll-margin-top: 1rem; }
     nav {
       position: sticky;
       top: 1rem;
@@ -80,6 +83,25 @@
     .card-actions button { padding: .25rem .65rem; color: var(--text); background: var(--background); border: 1px solid var(--line); border-radius: .4rem; font: inherit; cursor: pointer; }
     .card-actions button:hover { border-color: var(--muted); }
     .card-calculator :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .damage-job-filter {
+      display: grid;
+      gap: 4px;
+      width: min(100%, 19rem);
+      margin-bottom: .85rem;
+      color: #c7d0e1;
+    }
+    .damage-job-filter select {
+      width: 100%;
+      min-height: 35px;
+      padding: 5px 8px;
+      border: 1px solid #465166;
+      border-radius: 7px;
+      background: #222b3a;
+      color: var(--text);
+      font: inherit;
+    }
+    .damage-job-filter select:focus-visible { outline: 2px solid #91b8fc; outline-offset: 1px; }
+    #damage-job-tables td > div + div { margin-top: .25rem; }
 
     @media (max-width: 40rem) {
       body { width: calc(100% - 1rem); gap: .6rem; margin-top: 1.6rem; }
@@ -325,7 +347,7 @@
             </tr>
             <tr>
               <th scope="row" class="text-cell">王卡條件倍率</th>
-              <td class="text-cell">龍鱗、收割等符合條件時再各乘一次。濺射、連鎖、反擊等造成額外傷害，另計入總輸出。詳見<a href="#damage-boss-cards">王卡怎麼改變輸出</a>。</td>
+              <td class="text-cell">龍鱗、收割等符合條件時再各乘一次。濺射、連鎖、反擊等造成額外傷害，另計入總輸出。詳見<a href="#damage-stacking">增傷乘區總表</a>與<a href="#damage-boss-cards">王卡怎麼改變輸出</a>。</td>
             </tr>
           </tbody>
         </table>
@@ -336,7 +358,7 @@
           <thead><tr><th scope="col" class="text-cell">項目</th><th scope="col" class="text-cell">算法</th></tr></thead>
           <tbody>
             <tr><th scope="row" class="text-cell">角色與局內條件</th><td class="text-cell">職業固定倍率 × [1＋3% ×（局內等級－1）]，再各乘暫時傷害增益、士氣、祝福、低血量與站定增傷中本段有生效的倍率。例如士氣 +20% 就乘 1.20。</td></tr>
-            <tr><th scope="row" class="text-cell">目標與技能條件</th><td class="text-cell">符合的增傷或易傷各乘（1＋該項加成），例如首領／菁英、首領／不死系、標記、中毒易傷、冰凍或石化相關加成。兩種首領增傷同時符合就各乘一次。敵人格擋則乘（1－格擋減傷率）。</td></tr>
+            <tr><th scope="row" class="text-cell">目標與技能條件</th><td class="text-cell">符合的增傷或易傷各乘（1＋該項加成），例如首領／菁英、首領／不死系、標記、中毒易傷、冰凍或石化相關加成。兩種首領增傷同時符合就各乘一次。敵人格擋則乘（1－格擋減傷率）。遠征副本的共用目標若帶有依技能分類調整傷害的特性，另乘該特性倍率。</td></tr>
             <tr><th scope="row" class="text-cell">爆擊與浮動</th><td class="text-cell">未爆擊乘 1。爆擊時先把基本 1.60、額外爆傷和爆擊率溢出的加成相加，作為爆擊倍率。一般 PvE 每溢出 1 個百分點加 0.05。無論是否爆擊，一般命中每段另乘一次 0.90～1.10 的隨機浮動。</td></tr>
           </tbody>
         </table>
@@ -377,24 +399,274 @@
         </table>
       </div>
 
-      <h3 id="damage-boss-cards">王卡怎麼改變輸出</h3>
-      <p class="description">同一王卡的專屬效果只取已裝備的最高版本。不同王卡各自判定。下表數值由普通版至最高效果版本，常駐詞條仍依原本的傷害分類結算。</p>
-      <div class="table-scroll" role="region" aria-label="王卡的單段傷害倍率" tabindex="0">
-        <table aria-label="王卡的單段傷害倍率">
-          <thead><tr><th scope="col" class="text-cell">王卡效果</th><th scope="col" class="text-cell">單段傷害怎麼算</th></tr></thead>
+      <h3 id="damage-stacking">增傷乘區總表</h3>
+      <p class="description">同一列的來源依該列規則合成一個倍率。不同列若在同一擊生效，就把各列倍率相乘。下表以一般 PvE 的直接命中為準。</p>
+      <div class="table-scroll" role="region" aria-labelledby="damage-stacking" tabindex="0">
+        <table aria-labelledby="damage-stacking">
+          <thead><tr><th scope="col" class="text-cell">共用乘區</th><th scope="col" class="text-cell">放在一起算的來源</th></tr></thead>
           <tbody>
-            <tr><th scope="row" class="text-cell">龍鱗｜尼德霍格之影</th><td class="text-cell">自身 HP 高於 80% 時，另乘 <strong>×1.08～1.128</strong>。</td></tr>
-            <tr><th scope="row" class="text-cell">收割｜死神安庫</th><td class="text-cell">命中前目標 HP 低於 15%，頭目另乘 <strong>×1.30～1.48</strong>，其他目標另乘 <strong>×2.00～2.60</strong>。把目標打進門檻的那一擊仍用原倍率。</td></tr>
-            <tr><th scope="row" class="text-cell">掠奪／英靈審判</th><td class="text-cell">掠奪在擊殺頭目或菁英後 12 秒內另乘 ×1.20～1.32。英靈審判每擊殺 25 隻敵人發動，接著 8 秒內另乘 ×1.10～1.16。</td></tr>
-            <tr><th scope="row" class="text-cell">猛虎撲擊／無念無想</th><td class="text-cell">猛虎撲擊在連續移動 2 秒且冷卻完成後，下次符合條件的命中另乘 ×2.00～2.60。無念無想依自身每已損失 10% HP 加 3%～4.8%，先把比例加總，再乘一次，最高 ×1.27～1.432。</td></tr>
-            <tr><th scope="row" class="text-cell">冰封／死之烙印</th><td class="text-cell">冰封對已冰凍的目標另乘 ×1.30～1.48。死之烙印對正在燃燒的目標另乘 ×1.10～1.16，並使燃燒每跳可以爆擊。</td></tr>
-            <tr><th scope="row" class="text-cell">永夜／九尾解放</th><td class="text-cell">永夜只對自己標記的目標另乘 ×1.25～1.40，與蘭特克力斯成套時改為 ×1.35～1.56。九尾解放在成功閃避後的效果期間另乘 ×1.10～1.16，與元靈武士成套時改為 ×1.15～1.24。</td></tr>
-            <tr><th scope="row" class="text-cell">詛咒刻印</th><td class="text-cell">命中頭目或不死系後疊 1 層，最多 5 層，持續 5 秒。下一擊乘（1＋每層 2%～3.2% × 目前層數）。滿層另乘 ×1.10～1.16。</td></tr>
-            <tr id="damage-fallen-prayer"><th scope="row" class="text-cell">墮落祈禱｜墮落大神官 悉潘</th><td class="text-cell">自身 HP 低於 40% 時生效。卡片的 +20%～32% 加進<strong>低血量增傷</strong>，整組再乘到傷害上。卡片顯示 <strong>+30%</strong> 時，如果沒有其他低血量增傷，就是 <strong>×1.30</strong>。若已有低血量增傷 +20%，則合計為 ×1.50。卡片的常駐「傷害 +%」仍算在通用傷害。狂暴狀態也視為低血量。</td></tr>
+            <tr><th scope="row" class="text-cell">通用傷害</th><td class="text-cell">裝備、卡片、天賦等常駐「傷害 +%」先相加。狼卡片的 +6%、深淵騎士卡片的 +5%，都加進這一組。</td></tr>
+            <tr><th scope="row" class="text-cell">指定技能傷害</th><td class="text-cell">裝備、天賦、局內選卡等適用的同技能傷害先相加。三導管共用的局內強化也加在這一組。部分無範圍用途的技能會把適用的範圍強化一起算成傷害。</td></tr>
+            <tr><th scope="row" class="text-cell">頭目與菁英增傷</th><td class="text-cell">同名裝備、卡片、天賦或局內增傷先相加。深淵騎士卡片的 +15% 放在這裡。</td></tr>
+            <tr><th scope="row" class="text-cell">頭目與不死系增傷</th><td class="text-cell">同名詞條與「天使之擊」先相加，天使之擊每級 +12%。頭目同時吃到上一列時，兩列各乘一次。</td></tr>
+            <tr><th scope="row" class="text-cell">低血量增傷</th><td class="text-cell">墮落祈禱、狂暴狀態、背水一戰、積壓怒火、鍛爐之火和裝備低血量增傷先相加。<a href="#damage-boss-cards-additive">看各來源數值</a>。</td></tr>
+            <tr><th scope="row" class="text-cell">暫時通用增傷</th><td class="text-cell">火元素領域、隨機技能的幸運增益、戰鼓震天、神威祈福、偽裝、無視體型攻擊的通用部分、太陽和月亮和星星的融合、影步與施放技能觸發的天賦增傷先相加，這一組最高 +60%。同名來源共用一個欄位。<a href="#damage-temp-buff-talents">看技能天賦清單</a>。</td></tr>
+            <tr><th scope="row" class="text-cell">祝福</th><td class="text-cell">天使之賜福的增傷與其強化共用 ×（1＋祝福增傷）。它與暫時通用增傷各自相乘。</td></tr>
+            <tr><th scope="row" class="text-cell">爆擊</th><td class="text-cell">基本 ×1.60、裝備及卡片爆傷、狙殺瞄準、適用的技能爆傷和溢出爆擊率所換算的爆傷先相加。只有該段爆擊才套用。</td></tr>
+            <tr><th scope="row" class="text-cell">範圍技能傷害</th><td class="text-cell">劍士「腎上腺素」每級 +15%、弓箭手「製作箭」+10% 加在同一組，適用的範圍技另乘這組。</td></tr>
+            <tr><th scope="row" class="text-cell">中毒易傷</th><td class="text-cell">中毒反應每級 +1% 與毒性反彈每級 +3% 先相加。目標中毒時整組另乘。</td></tr>
+            <tr><th scope="row" class="text-cell">暈眩易傷</th><td class="text-cell">夢魘每級 +5% 與深沉睡眠每級 +6% 加在同一組。目標處於對應的暈眩狀態時整組另乘。</td></tr>
+            <tr><th scope="row" class="text-cell">一般標記易傷</th><td class="text-cell">偵測、緋紅標記、暗黑之爪、十字斬、大回聲、詛咒技能和適用的技能天賦若施加一般標記，重疊時保留較高的數值。一般標記與永夜、天使之光的聖屬性標記、金錢標記各有自己的倍率。</td></tr>
+            <tr><th scope="row" class="text-cell">混合型技能的元素聚焦</th><td class="text-cell">元素聚焦每級 +2%，累計後與混合威力相乘。適用於符合條件的混合型技能，例如祕法射擊與火矢。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">共核對 243 張卡片，33 張有專屬機制。其中 11 張有可另乘的直接命中效果，詳見<a href="#damage-boss-cards-multipliers">王卡表</a>。其餘 210 張的增傷依詞條加進共用乘區。另有追擊、燃燒和追加施放等效果，依各自的傷害段計算。</p>
+
+      <h3 id="damage-skill-multipliers">職業技能與天賦的獨立倍率</h3>
+      <p class="description">每列是一個倍率。同行列出的同類數值先合成，再乘當次傷害。技能的每段基礎傷害、威力、固定職業倍率、局內等級、技能對王校正和傷害浮動仍各自套用。</p>
+      <label class="damage-job-filter">角色職業
+        <select id="damage-job-select" aria-controls="damage-job-tables" autocomplete="off">
+          <option value="" selected disabled>選擇職業</option>
+          <optgroup label="劍士">
+            <option value="劍士">劍士</option>
+            <option value="騎士">騎士</option>
+            <option value="盧恩騎士">盧恩騎士</option>
+            <option value="十字軍">十字軍</option>
+            <option value="皇家禁衛隊">皇家禁衛隊</option>
+          </optgroup>
+          <optgroup label="魔法師">
+            <option value="魔法師">魔法師</option>
+            <option value="巫師">巫師</option>
+            <option value="咒術士">咒術士</option>
+            <option value="賢者">賢者</option>
+            <option value="元素使">元素使</option>
+          </optgroup>
+          <optgroup label="弓箭手">
+            <option value="弓箭手">弓箭手</option>
+            <option value="獵人">獵人</option>
+            <option value="遊俠">遊俠</option>
+            <option value="吟遊詩人">吟遊詩人</option>
+            <option value="宮廷樂師">宮廷樂師</option>
+            <option value="舞孃">舞孃</option>
+            <option value="浪姬舞者">浪姬舞者</option>
+          </optgroup>
+          <optgroup label="服事">
+            <option value="服事">服事</option>
+            <option value="祭司">祭司</option>
+            <option value="大主教">大主教</option>
+            <option value="武道家">武道家</option>
+            <option value="修羅">修羅</option>
+          </optgroup>
+          <optgroup label="盜賊">
+            <option value="盜賊">盜賊</option>
+            <option value="刺客">刺客</option>
+            <option value="十字斬首者">十字斬首者</option>
+            <option value="流氓">流氓</option>
+            <option value="魅影追蹤者">魅影追蹤者</option>
+          </optgroup>
+          <optgroup label="商人">
+            <option value="商人">商人</option>
+            <option value="鐵匠">鐵匠</option>
+            <option value="機械工匠">機械工匠</option>
+            <option value="鍊金術師">鍊金術師</option>
+            <option value="基因學者">基因學者</option>
+          </optgroup>
+          <optgroup label="跆拳少年">
+            <option value="跆拳少年">跆拳少年</option>
+            <option value="拳聖">拳聖</option>
+            <option value="拳皇">拳皇</option>
+            <option value="悟靈士">悟靈士</option>
+            <option value="獵靈士">獵靈士</option>
+          </optgroup>
+          <optgroup label="忍者">
+            <option value="忍者">忍者</option>
+            <option value="影狼">影狼</option>
+            <option value="朧">朧</option>
+          </optgroup>
+          <optgroup label="神槍手">
+            <option value="神槍手">神槍手</option>
+            <option value="叛亂者">叛亂者</option>
+          </optgroup>
+        </select>
+      </label>
+      <div id="damage-job-tables">
+        <p class="description" data-job-empty="這個職業目前沒有表列的獨立倍率。" aria-live="polite" hidden></p>
+        <div data-job-results class="table-scroll" role="region" aria-labelledby="damage-skill-multipliers" tabindex="0">
+          <table aria-labelledby="damage-skill-multipliers">
+            <thead><tr><th scope="col" class="text-cell">效果</th><th scope="col" class="text-cell">觸發條件與倍率</th></tr></thead>
+            <tbody>
+              <tr data-jobs="劍士 騎士 盧恩騎士 十字軍 皇家禁衛隊"><th scope="row" class="text-cell">恐嚇吶喊（士氣）</th><td class="text-cell">吶喊拉到敵人時，依技能與拉到的敵人數算出士氣，生效期間另乘 ×（1＋士氣增傷）。</td></tr>
+              <tr data-jobs="弓箭手 獵人 遊俠 吟遊詩人 宮廷樂師 舞孃 浪姬舞者"><th scope="row" class="text-cell">攻城架勢</th><td class="text-cell">站定超過 0.5 秒，每級 +3%，整組另乘。</td></tr>
+              <tr data-jobs="劍士 騎士 盧恩騎士 十字軍 皇家禁衛隊"><th scope="row" class="text-cell">壁壘</th><td class="text-cell">受擊後每層 +5% × 天賦等級，10 秒內最多兩層。兩層先相加。</td></tr>
+              <tr data-jobs="劍士 騎士 盧恩騎士 十字軍 皇家禁衛隊"><th scope="row" class="text-cell">最後一口氣</th><td class="text-cell">擋下一次致命傷並觸發效果後，30 秒內另乘 ×1.35。</td></tr>
+              <tr data-jobs="盜賊 刺客 十字斬首者 流氓 魅影追蹤者"><th scope="row" class="text-cell">隱匿解除</th><td class="text-cell">現身後，按技能面板的傷害增益另乘一次，基礎 +10%。</td></tr>
+              <tr data-jobs="盜賊 刺客 十字斬首者 流氓 魅影追蹤者"><th scope="row" class="text-cell">影步的普攻強化</th><td class="text-cell">額外普攻按跳躍順序使用 ×（10＋5 × 連跳次數），首次跳躍從 ×10 起算。最後一跳另留下 3 秒的普攻強化，普通普攻使用該跳算出的倍率。</td></tr>
+              <tr data-jobs="盜賊 刺客 十字斬首者 流氓 魅影追蹤者"><th scope="row" class="text-cell">腎上腺素（刀扇、投擲石頭、噴砂）</th><td class="text-cell">對應天賦觸發後，這三招在 5 秒內另乘 ×1.35。</td></tr>
+              <tr data-jobs="弓箭手 獵人 遊俠 吟遊詩人 宮廷樂師 舞孃 浪姬舞者"><th scope="row" class="text-cell">標記獵物</th><td class="text-cell">二連矢命中留下獵物標記，普攻打該目標時每級 +8%，另乘一次。</td></tr>
+              <tr data-jobs="弓箭手 獵人 遊俠 吟遊詩人 宮廷樂師 舞孃 浪姬舞者"><th scope="row" class="text-cell">破甲之箭</th><td class="text-cell">普攻命中頭目或菁英時，每級 +6%，另乘一次。</td></tr>
+              <tr data-jobs="弓箭手 獵人 遊俠 吟遊詩人 宮廷樂師 舞孃 浪姬舞者"><th scope="row" class="text-cell">鷹眼凝神</th><td class="text-cell">普攻連打同一目標，每層 +3%，最多 10 層。層數先加總後另乘，換目標或間隔超過 2 秒重算。</td></tr>
+              <tr data-jobs="十字軍 皇家禁衛隊"><th scope="row" class="text-cell">神聖奔馳</th><td class="text-cell">騎乘並連續奔馳達 1.2 秒後，每級 +3%，另乘一次。</td></tr>
+              <tr data-jobs="騎士 盧恩騎士"><th scope="row" class="text-cell">反刺</th><td class="text-cell">受擊後 3 秒內，近戰命中每級 +10%，另乘一次。</td></tr>
+              <tr data-jobs="十字軍 皇家禁衛隊"><th scope="row" class="text-cell">聖戰</th><td class="text-cell">長矛加速術生效時，其餘直接命中另乘 ×1.30。大嘴鳥踐踏在同一條件下使用 ×2。</td></tr>
+              <tr data-jobs="服事 祭司 大主教 武道家 修羅"><th scope="row" class="text-cell">天使之光（聖屬性標記）</th><td class="text-cell">聖屬性技能打中天使之光標記的目標，另乘 ×（1＋標記數值）。同類標記重疊取較高值。</td></tr>
+              <tr data-jobs="服事 祭司 大主教 武道家 修羅"><th scope="row" class="text-cell">天使之怒</th><td class="text-cell">神聖之光打中天使之光標記的目標，每級 +8%，在聖屬性標記之外再乘。</td></tr>
+              <tr data-jobs="服事 祭司 大主教 武道家 修羅"><th scope="row" class="text-cell">淨化</th><td class="text-cell">神聖之光或光獵打中緩速目標，基礎 +30% 與淨化每級 +10% 先相加，再乘一次。</td></tr>
+              <tr data-jobs="服事 祭司 大主教 武道家 修羅"><th scope="row" class="text-cell">熱忱（聖擊）</th><td class="text-cell">消耗一層祝聖普攻次數時，該下普攻另乘 ×1.50。</td></tr>
+              <tr data-jobs="魔法師 巫師 咒術士 賢者 元素使"><th scope="row" class="text-cell">石化易傷</th><td class="text-cell">取得石化術的易傷效果後，打石化中的敵人另乘 ×2。冰凍及石化相關倍率依各自成立的條件判定。</td></tr>
+              <tr data-jobs="巫師 咒術士"><th scope="row" class="text-cell">脆冰</th><td class="text-cell">打冰凍中的敵人每級 +6%，另乘一次。</td></tr>
+              <tr data-jobs="魔法師 巫師 咒術士 賢者 元素使"><th scope="row" class="text-cell">冰凍目標的技能倍率</th><td class="text-cell"><div data-jobs="魔法師 賢者 元素使">極寒凍結使適用的冰系命中對已凍結目標另乘 ×4，再乘冰暴騎士卡片的倍率。</div><div data-jobs="巫師">極寒凍結使適用的冰系命中對已凍結目標另乘 ×4，再乘脆冰與冰暴騎士卡片的倍率。</div><div data-jobs="咒術士">傑克冰霜對已凍結目標本身 +100%，極寒凍結使適用的冰系命中 +300%。同一擊若兩者都適用，先相加成 ×5，再乘脆冰與冰暴騎士卡片各自的倍率。只有傑克冰霜本身時乘 ×2，只有極寒凍結時乘 ×4。</div></td></tr>
+              <tr data-jobs="服事 祭司 大主教 武道家 修羅 魔法師 巫師 咒術士 賢者 元素使 十字軍 皇家禁衛隊"><th scope="row" class="text-cell">技能對不死系</th><td class="text-cell"><div data-jobs="魔法師 巫師 咒術士 賢者 元素使">聖靈召喚 ×2。</div><div data-jobs="服事 祭司 大主教 武道家 修羅">天使之光 ×3。治癒術的攻擊段、神聖之光、光獵與聖擊的光擊各 ×2。</div><div data-jobs="十字軍 皇家禁衛隊">聖十字攻擊、聖十字審判與自動防禦觸發的盾光各 ×2。</div><div data-jobs="祭司 大主教">光耀之堂、聖之祈福與十字驅魔攻擊各 ×2。撒水祈福的普攻倍率為 ×（1＋15% × 等級）。</div><div data-jobs="大主教">讚頌、審判之光、聖樹降臨、神聖祈禱與至高治癒各 ×2。</div><div data-jobs="皇家禁衛隊">創世之光 ×2。</div></td></tr>
+              <tr data-jobs="商人 鐵匠 機械工匠 鍊金術師 基因學者"><th scope="row" class="text-cell">金錢標記</th><td class="text-cell">頭目被標記時另乘 ×1.30。其他目標被標記時，金錢攻擊及取得相關天賦的手推車攻擊吃到 +50%，再與適用的命中加成及神器 +15% 相加後乘一次。</td></tr>
+              <tr data-jobs="獵人 遊俠"><th scope="row" class="text-cell">動物猛擊</th><td class="text-cell">打頭目或菁英時，技能本身 +50% 與對應天賦的 +100% 先相加，合計 ×1.50 或 ×2.50，再乘常駐頭目與菁英增傷。</td></tr>
+              <tr data-jobs="獵人 遊俠"><th scope="row" class="text-cell">終結技</th><td class="text-cell">目標 HP 低於 30% 時，每級 +5%，另乘一次。死神 安庫的收割另依 15% 門檻計算。</td></tr>
+              <tr data-jobs="宮廷樂師 浪姬舞者"><th scope="row" class="text-cell">金屬之音</th><td class="text-cell">打暈眩目標另乘 ×1.50，也會乘到適用的暈眩易傷與職業對王校正。</td></tr>
+              <tr data-jobs="遊俠"><th scope="row" class="text-cell">瞄準射擊</th><td class="text-cell">打暈眩目標時另乘 ×2。</td></tr>
+              <tr data-jobs="叛亂者"><th scope="row" class="text-cell">神之雷鎚</th><td class="text-cell">打有一般標記的目標，標記易傷之外另乘 ×1.50。</td></tr>
+              <tr data-jobs="皇家禁衛隊"><th scope="row" class="text-cell">創世之光</th><td class="text-cell">施術者 220 距離內每多一隻敵人加 1.5%，最高 +15%。加總後整組另乘。</td></tr>
+              <tr data-jobs="獵靈士"><th scope="row" class="text-cell">詛咒爆炸</th><td class="text-cell">打受對應詛咒的目標另乘 ×1.60。</td></tr>
+              <tr data-jobs="獵靈士"><th scope="row" class="text-cell">艾斯帕</th><td class="text-cell">打受對應詛咒的目標另乘 ×1.30。</td></tr>
+              <tr data-jobs="修羅"><th scope="row" class="text-cell">虎砲</th><td class="text-cell">按自身已損失 HP 比例計算，另乘 ×（1＋0.5 × 已損失 HP 比例）。例如剩 40% HP，另乘 ×1.30。</td></tr>
+              <tr data-jobs="吟遊詩人 宮廷樂師 舞孃 浪姬舞者"><th scope="row" class="text-cell">安可</th><td class="text-cell">戰鼓震天與不死神齊格弗里德同時生效時，另乘 ×1.30。戰鼓本身的暫時通用增傷仍在共用區。</td></tr>
+              <tr data-jobs="祭司 大主教"><th scope="row" class="text-cell">完美禮拜</th><td class="text-cell">神威祈福與聖母之頌歌同時生效時，另乘 ×1.25。</td></tr>
+              <tr data-jobs="流氓 魅影追蹤者"><th scope="row" class="text-cell">門戶大開</th><td class="text-cell">目標處於卸武或士氣低落造成的虛弱時，每級 +6%，另乘一次。</td></tr>
+              <tr data-jobs="鐵匠 機械工匠"><th scope="row" class="text-cell">無視體型攻擊的頭目部分</th><td class="text-cell">技能生效且命中頭目或菁英時，基礎 +20% 和斬巨之刃每級 +5% 先相加，再另乘一次。技能本身的 +12% 通用增傷加進暫時通用區。</td></tr>
+              <tr data-jobs="悟靈士 獵靈士"><th scope="row" class="text-cell">Ka 全開</th><td class="text-cell">凱阿希生效而且凱誣僕仍有次數時，另乘 ×1.25。</td></tr>
+              <tr data-jobs="劍士 騎士 盧恩騎士 十字軍 皇家禁衛隊"><th scope="row" class="text-cell">煉獄怒爆</th><td class="text-cell">怒爆的直接命中另乘 ×0.15，燃燒另有自己的傷害。</td></tr>
+              <tr data-jobs="劍士 騎士 盧恩騎士 十字軍 皇家禁衛隊 盜賊 刺客 十字斬首者 流氓 魅影追蹤者 商人 鐵匠 機械工匠 鍊金術師 基因學者"><th scope="row" class="text-cell">部分職業的範圍技對頭目</th><td class="text-cell">有劍士、盜賊或商人職系的角色，帶範圍標籤的命中打頭目時另乘 ×1.40。</td></tr>
+              <tr data-jobs="弓箭手 獵人 遊俠 吟遊詩人 宮廷樂師 舞孃 浪姬舞者"><th scope="row" class="text-cell">弓箭手職系傷害校正</th><td class="text-cell">弓箭手職系另乘 ×0.85，與角色當前職業的固定倍率分開。</td></tr>
+              <tr data-jobs="服事 祭司 大主教"><th scope="row" class="text-cell">遠征副本的補師倍率</th><td class="text-cell">補師打出的直接命中依副本給的補師倍率另乘，配置為 ×1.30。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h4 id="damage-temp-buff-talents">暫時通用增傷的技能天賦</h4>
+          <p>以下天賦提供的百分比加進同一個暫時通用增傷乘區。各來源取生效中的數值，加總上限 +60%。</p>
+          <p class="description" data-job-empty="這個職業目前沒有表列的暫時通用增傷天賦。" aria-live="polite" hidden></p>
+          <div data-job-results class="table-scroll" role="region" aria-labelledby="damage-temp-buff-talents" tabindex="0">
+            <table aria-labelledby="damage-temp-buff-talents">
+              <thead><tr><th scope="col" class="text-cell">觸發技能</th><th scope="col" class="text-cell">天賦每級增傷與持續時間</th></tr></thead>
+              <tbody>
+                <tr data-jobs="十字軍 皇家禁衛隊"><th scope="row" class="text-cell">長矛加速術</th><td class="text-cell">神聖怒火 3%／級，8 秒</td></tr>
+                <tr data-jobs="十字軍 皇家禁衛隊"><th scope="row" class="text-cell">自動防禦</th><td class="text-cell">神聖反擊 4%／級，6 秒</td></tr>
+                <tr data-jobs="賢者 元素使"><th scope="row" class="text-cell">火元素領域</th><td class="text-cell">熔岩之熱 3%／級，6 秒</td></tr>
+                <tr data-jobs="賢者 元素使"><th scope="row" class="text-cell">自動念咒</th><td class="text-cell">聰穎之心 3%／級，6 秒</td></tr>
+                <tr data-jobs="賢者 元素使"><th scope="row" class="text-cell">隨機技能</th><td class="text-cell">奧術解放 3%／級，6 秒</td></tr>
+                <tr data-jobs="大主教"><th scope="row" class="text-cell">讚美詩</th><td class="text-cell">激勵聖歌 3%／級，8 秒。勇氣頌歌 4%／級，8 秒</td></tr>
+                <tr data-jobs="大主教"><th scope="row" class="text-cell">神聖祈禱</th><td class="text-cell">熱誠祈禱 4%／級，6 秒</td></tr>
+                <tr data-jobs="大主教"><th scope="row" class="text-cell">至高治癒</th><td class="text-cell">醫者之怒 3%／級，6 秒</td></tr>
+                <tr data-jobs="基因學者"><th scope="row" class="text-cell">曼陀羅之嚎</th><td class="text-cell">根之力量 4%／級，6 秒</td></tr>
+                <tr data-jobs="十字斬首者"><th scope="row" class="text-cell">暗黑之爪</th><td class="text-cell">鴉之饗宴 4%／級，6 秒</td></tr>
+                <tr data-jobs="十字斬首者"><th scope="row" class="text-cell">幻覺步</th><td class="text-cell">幻影之刃 3%／級，8 秒。殺戮衝動 4%／級，8 秒</td></tr>
+                <tr data-jobs="影狼 朧"><th scope="row" class="text-cell">符咒・炎天</th><td class="text-cell">燃燒意志 3%／級，8 秒</td></tr>
+                <tr data-jobs="機械工匠"><th scope="row" class="text-cell">冷凍彈</th><td class="text-cell">低溫引擎 4%／級，6 秒</td></tr>
+                <tr data-jobs="機械工匠"><th scope="row" class="text-cell">中立屏障</th><td class="text-cell">屏障怒火 3%／級，8 秒。屏障充能 4%／級，8 秒</td></tr>
+                <tr data-jobs="宮廷樂師 浪姬舞者"><th scope="row" class="text-cell">風車衝鋒之歌</th><td class="text-cell">集結合唱 3%／級，8 秒。戰爭聖歌 4%／級，8 秒</td></tr>
+                <tr data-jobs="宮廷樂師 浪姬舞者"><th scope="row" class="text-cell">芙麗嘉之歌</th><td class="text-cell">活力聖詠 4%／級，8 秒</td></tr>
+                <tr data-jobs="遊俠"><th scope="row" class="text-cell">恐懼之風</th><td class="text-cell">戰意 3%／級，8 秒。掠食之風 4%／級，8 秒</td></tr>
+                <tr data-jobs="遊俠"><th scope="row" class="text-cell">電擊陷阱</th><td class="text-cell">充電 4%／級，6 秒</td></tr>
+                <tr data-jobs="叛亂者"><th scope="row" class="text-cell">龍尾</th><td class="text-cell">龍尾衝勁 4%／級，6 秒</td></tr>
+                <tr data-jobs="皇家禁衛隊"><th scope="row" class="text-cell">激勵</th><td class="text-cell">戰旗 3%／級，8 秒。力量讚歌 4%／級，8 秒</td></tr>
+                <tr data-jobs="皇家禁衛隊"><th scope="row" class="text-cell">威望</th><td class="text-cell">皇家之力 3%／級，8 秒。力量恩典 4%／級，8 秒</td></tr>
+                <tr data-jobs="盧恩騎士"><th scope="row" class="text-cell">巨人成長符文</th><td class="text-cell">巨人之力 3%／級，8 秒。鬥志湧現 4%／級，8 秒</td></tr>
+                <tr data-jobs="盧恩騎士"><th scope="row" class="text-cell">龍之咆哮</th><td class="text-cell">力量咆哮 4%／級，6 秒</td></tr>
+                <tr data-jobs="魅影追蹤者"><th scope="row" class="text-cell">假面詛咒</th><td class="text-cell">陰鬱之笑 4%／級，6 秒</td></tr>
+                <tr data-jobs="魅影追蹤者"><th scope="row" class="text-cell">自動魅影念咒</th><td class="text-cell">偷來的力量 3%／級，8 秒。竊咒 4%／級，8 秒</td></tr>
+                <tr data-jobs="元素使"><th scope="row" class="text-cell">真空極限</th><td class="text-cell">真空契約 4%／級，6 秒</td></tr>
+                <tr data-jobs="獵靈士"><th scope="row" class="text-cell">靈魂詛咒</th><td class="text-cell">詛咒之力 4%／級，6 秒</td></tr>
+                <tr data-jobs="獵靈士"><th scope="row" class="text-cell">靈魂收集</th><td class="text-cell">靈魂之怒 3%／級，8 秒。靈魂飢渴 4%／級，8 秒</td></tr>
+                <tr data-jobs="拳皇"><th scope="row" class="text-cell">宇宙架式</th><td class="text-cell">星之怒 3%／級，8 秒。太陽之怒 4%／級，8 秒</td></tr>
+                <tr data-jobs="拳皇"><th scope="row" class="text-cell">重力控制</th><td class="text-cell">重力衝勁 4%／級，6 秒</td></tr>
+                <tr data-jobs="修羅"><th scope="row" class="text-cell">升龍</th><td class="text-cell">龍魂 3%／級，8 秒。龍爪 4%／級，8 秒</td></tr>
+                <tr data-jobs="修羅"><th scope="row" class="text-cell">獅子吼</th><td class="text-cell">戰鬥吼聲 4%／級，6 秒</td></tr>
+                <tr data-jobs="咒術士"><th scope="row" class="text-cell">冰霜之霧</th><td class="text-cell">冰霜契約 4%／級，6 秒</td></tr>
+                <tr data-jobs="吟遊詩人 宮廷樂師 舞孃 浪姬舞者"><th scope="row" class="text-cell">搖籃曲</th><td class="text-cell">甜美的夢 3%／級，6 秒</td></tr>
+                <tr data-jobs="吟遊詩人 宮廷樂師 舞孃 浪姬舞者"><th scope="row" class="text-cell">不死神齊格弗里德</th><td class="text-cell">戰鬥讚歌 3%／級，8 秒</td></tr>
+                <tr data-jobs="祭司 大主教"><th scope="row" class="text-cell">暗之障壁</th><td class="text-cell">神聖反刺 3%／級，6 秒</td></tr>
+                <tr data-jobs="祭司 大主教"><th scope="row" class="text-cell">神威祈福</th><td class="text-cell">幸運之頌歌的恩寵 3%／級，8 秒</td></tr>
+                <tr data-jobs="祭司 大主教"><th scope="row" class="text-cell">聖母之頌歌</th><td class="text-cell">神聖讚美詩 3%／級，8 秒</td></tr>
+                <tr data-jobs="武道家 修羅"><th scope="row" class="text-cell">爆氣</th><td class="text-cell">狂怒 3%／級，8 秒</td></tr>
+                <tr data-jobs="刺客 十字斬首者"><th scope="row" class="text-cell">塗毒</th><td class="text-cell">毒素 3%／級，8 秒</td></tr>
+                <tr data-jobs="流氓 魅影追蹤者"><th scope="row" class="text-cell">卸除武器</th><td class="text-cell">掉寶 3%／級，6 秒</td></tr>
+                <tr data-jobs="鍊金術師 基因學者"><th scope="row" class="text-cell">藥水投擲</th><td class="text-cell">怒火藥水 3%／級，6 秒</td></tr>
+                <tr data-jobs="鍊金術師 基因學者"><th scope="row" class="text-cell">化學保護</th><td class="text-cell">攻勢塗層 3%／級，8 秒</td></tr>
+                <tr data-jobs="拳聖 拳皇"><th scope="row" class="text-cell">太陽和月亮和星星的融合</th><td class="text-cell">星界力量 3%／級，8 秒</td></tr>
+                <tr data-jobs="悟靈士 獵靈士"><th scope="row" class="text-cell">凱易哲</th><td class="text-cell">戰士魂 3%／級，8 秒</td></tr>
+                <tr data-jobs="悟靈士 獵靈士"><th scope="row" class="text-cell">凱阿希</th><td class="text-cell">創傷之魂 3%／級，8 秒</td></tr>
+                <tr data-jobs="悟靈士 獵靈士"><th scope="row" class="text-cell">凱誣僕</th><td class="text-cell">復仇靈魂 3%／級，6 秒</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h4 id="damage-job-coefficients">技能對頭目與菁英的固定倍率</h4>
+          <p>使用表列職業時，指定技能命中頭目或菁英，還會乘相應的固定倍率。其他職業使用同招時依其自身職業資料判定。</p>
+          <p class="description" data-job-empty="這個職業目前沒有表列的頭目與菁英固定倍率。" aria-live="polite" hidden></p>
+          <div data-job-results class="table-scroll" role="region" aria-labelledby="damage-job-coefficients" tabindex="0">
+            <table aria-labelledby="damage-job-coefficients">
+              <thead><tr><th scope="col" class="text-cell">職業</th><th scope="col" class="text-cell">技能與固定倍率</th></tr></thead>
+              <tbody>
+                <tr data-jobs="大主教" data-skill-count="5"><th scope="row" class="text-cell">大主教</th><td class="text-cell">讚頌 ×7.43、聖樹降臨 ×87.64、至高治癒 ×87.64、審判之光 ×12.09、神聖祈禱 ×12.09</td></tr>
+                <tr data-jobs="基因學者" data-skill-count="6"><th scope="row" class="text-cell">基因學者</th><td class="text-cell">強酸火煙瓶 ×3.92、推車砲 ×10.12、推車龍捲風 ×10.12、地獄之花 ×2.75、曼陀羅之嚎 ×2.75、孢子爆炸 ×1.04</td></tr>
+                <tr data-jobs="十字斬首者" data-skill-count="5"><th scope="row" class="text-cell">十字斬首者</th><td class="text-cell">十字衝擊 ×2.42、十字撕裂斬 ×3.92、暗黑之爪 ×2.42、毒霧 ×23.72、迴旋斬 ×3.92</td></tr>
+                <tr data-jobs="影狼 朧" data-skill-count="6"><th scope="row" class="text-cell">影狼</th><td class="text-cell">十字斬 ×2.07、爆裂苦無 ×8.43、八方苦無 ×8.43、影武者 ×2.07、符咒・炎天 ×3.56、風魔花亂 ×3.56</td></tr>
+                <tr data-jobs="機械工匠" data-skill-count="5"><th scope="row" class="text-cell">機械工匠</th><td class="text-cell">臂砲 ×18.36、冷凍彈 ×18.36、火焰噴射器 ×10.55、自走砲台：銀色狙擊手 ×1.89、機關砲臂 ×1.89</td></tr>
+                <tr data-jobs="宮廷樂師 浪姬舞者" data-skill-count="4"><th scope="row" class="text-cell">宮廷樂師</th><td class="text-cell">大回聲 ×57.88、金屬之音 ×5.34、回響 ×1.02、嚴酷暴雨 ×9.21</td></tr>
+                <tr data-jobs="叛亂者" data-skill-count="6"><th scope="row" class="text-cell">叛亂者</th><td class="text-cell">緋紅標記 ×5.13、龍尾 ×1.01、烈火之舞 ×6.71、神之雷鎚 ×3.92、嚎叫地雷 ×3.92、往返射擊 ×6.71</td></tr>
+                <tr data-jobs="皇家禁衛隊" data-skill-count="4"><th scope="row" class="text-cell">皇家禁衛隊</th><td class="text-cell">加農矛 ×4.01、大地衝擊 ×5.17、創世之光 ×5.17、盾壓 ×2.43</td></tr>
+                <tr data-jobs="魅影追蹤者" data-skill-count="4"><th scope="row" class="text-cell">魅影追蹤者</th><td class="text-cell">致命威脅 ×11.23、假爆彈 ×11.23、複製 ×8.21、三角射擊 ×2.42</td></tr>
+                <tr data-jobs="元素使" data-skill-count="6"><th scope="row" class="text-cell">元素使</th><td class="text-cell">鑽石星塵 ×27.45、元素精靈 ×1.72、火焰步道 ×27.45、念力波 ×27.05、真空極限 ×27.05、瓦雷特之矛 ×1.01</td></tr>
+                <tr data-jobs="拳皇" data-skill-count="5"><th scope="row" class="text-cell">拳皇</th><td class="text-cell">閃光踢 ×4.21、重力控制 ×53.77、新星爆炸 ×1.06、日珥踢 ×22.76、星帝降臨 ×53.77</td></tr>
+                <tr data-jobs="修羅" data-skill-count="5"><th scope="row" class="text-cell">修羅</th><td class="text-cell">獅子吼 ×28.34、拳之箭 ×1.89、狂暴爆破 ×28.34、天羅地網 ×8.04、虎砲 ×1.13</td></tr>
+                <tr data-jobs="咒術士" data-skill-count="6"><th scope="row" class="text-cell">咒術士</th><td class="text-cell">彗星術 ×6.15、赤紅岩石 ×6.15、冰霜之霧 ×24.07、傑克冰霜 ×24.07、元素法球 ×17.44、四重漩渦 ×13.36</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <h3 id="damage-boss-cards">王卡怎麼改變輸出</h3>
+      <p class="description">同一王卡的專屬效果只取已裝備的最高版本。表內數值由普通版至最高效果版本。</p>
+
+      <h4 id="damage-boss-cards-additive">共用低血量增傷倍率</h4>
+      <p>下表的數值全都加在一起，自身 HP 低於 40% 時整組乘一次。處於「狂暴」時也視為低血量。例：墮落祈禱 +30% 加上裝備 +15%，共乘 <strong>×1.45</strong>。</p>
+      <div class="table-scroll" role="region" aria-labelledby="damage-boss-cards-additive" tabindex="0">
+        <table aria-labelledby="damage-boss-cards-additive">
+          <thead><tr><th scope="col" class="text-cell">來源</th><th scope="col" class="text-cell">加進同一組的低血量增傷</th></tr></thead>
+          <tbody>
+            <tr id="damage-fallen-prayer"><th scope="row" class="text-cell">墮落大神官 悉潘卡片</th><td class="text-cell"><strong>墮落祈禱</strong> +20%～32%，取已裝備的最高版本。</td></tr>
+            <tr><th scope="row" class="text-cell">狂暴狀態（局內被動）</th><td class="text-cell">每級 +20 個百分點。</td></tr>
+            <tr><th scope="row" class="text-cell">狂暴狀態（職業天賦）</th><td class="text-cell">每級 +8 個百分點，裝備雙手劍時每級再加 8 個百分點。</td></tr>
+            <tr><th scope="row" class="text-cell">背水一戰、積壓怒火、鍛爐之火</th><td class="text-cell">分別是騎士、武僧與鐵匠的天賦，各每級 +5 個百分點。</td></tr>
+            <tr><th scope="row" class="text-cell">蝴蝶面具、風靈拳套</th><td class="text-cell">固定詞條基礎值分別為 +15%、+10%。</td></tr>
+            <tr><th scope="row" class="text-cell">低 HP 時傷害的階級詞條</th><td class="text-cell">風靈拳套、骷髏戒指、水靈龜掉落的邪骸戰士的斗篷版本，詞條基礎值為每 Tier +3 個百分點，以裝備顯示的數值加入。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">卡片常駐的「傷害 +%」加進<strong>通用傷害</strong>，和裝備、天賦的同類數值加總後再乘一次。</p>
+
+      <h4 id="damage-boss-cards-multipliers">條件成立時，各自相乘</h4>
+      <p>同一擊符合多張卡的條件時，各張卡各算出一個倍率，再與上方的增傷倍率相乘。</p>
+      <div class="table-scroll" role="region" aria-labelledby="damage-boss-cards-multipliers" tabindex="0">
+        <table aria-labelledby="damage-boss-cards-multipliers">
+          <thead><tr><th scope="col" class="text-cell">卡片名稱</th><th scope="col" class="text-cell">單段傷害怎麼算</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="text-cell">尼德霍格之影卡片</th><td class="text-cell"><strong>龍鱗</strong>在自身 HP 高於 80% 時，另乘 <strong>×1.08～1.128</strong>。</td></tr>
+            <tr><th scope="row" class="text-cell">死神 安庫卡片</th><td class="text-cell"><strong>收割</strong>在命中前目標 HP 低於 15% 時生效，頭目另乘 <strong>×1.30～1.48</strong>，其他目標另乘 <strong>×2.00～2.60</strong>。把目標打進門檻的那一擊仍用原倍率。</td></tr>
+            <tr><th scope="row" class="text-cell">海盜之王卡片</th><td class="text-cell"><strong>掠奪</strong>在擊殺頭目或菁英後 12 秒內另乘 ×1.20～1.32。</td></tr>
+            <tr><th scope="row" class="text-cell">巴基力 蘭特克力斯卡片</th><td class="text-cell"><strong>英靈審判</strong>每擊殺 25 隻敵人發動，接著 8 秒內另乘 ×1.10～1.16。</td></tr>
+            <tr><th scope="row" class="text-cell">虎王卡片</th><td class="text-cell"><strong>猛虎撲擊</strong>在連續移動 2 秒且冷卻完成後，下次符合條件的命中另乘 ×2.00～2.60。</td></tr>
+            <tr><th scope="row" class="text-cell">冰暴騎士卡片</th><td class="text-cell"><strong>冰封</strong>對已冰凍的目標另乘 ×1.30～1.48。</td></tr>
+            <tr><th scope="row" class="text-cell">死靈騎士卡片</th><td class="text-cell"><strong>死之烙印</strong>對正在燃燒的目標另乘 ×1.10～1.16，並使燃燒每跳可以爆擊。</td></tr>
+            <tr><th scope="row" class="text-cell">封印幽暗夢魘卡片</th><td class="text-cell"><strong>永夜</strong>只對自己標記的目標另乘 ×1.25～1.40，與蘭特克力斯成套時改為 ×1.35～1.56。</td></tr>
+            <tr><th scope="row" class="text-cell">封印月夜貓卡片</th><td class="text-cell"><strong>九尾解放</strong>在成功閃避後的效果期間另乘 ×1.10～1.16，與元靈武士成套時改為 ×1.15～1.24。</td></tr>
+            <tr><th scope="row" class="text-cell">元靈武士卡片</th><td class="text-cell"><strong>無念無想</strong>依自身每已損失 10% HP 加 3%～4.8%，算出卡片倍率後另乘一次，最高 <strong>×1.27～1.432</strong>。</td></tr>
+            <tr><th scope="row" class="text-cell">闇答萊屍卡片</th><td class="text-cell"><strong>詛咒刻印</strong>在命中頭目或不死系後疊 1 層，最多 5 層，持續 5 秒。下一擊另乘（1＋每層 2%～3.2% × 目前層數），滿層總倍率為 <strong>×1.10～1.16</strong>。</td></tr>
           </tbody>
         </table>
       </div>
       <p class="note"><strong>打王例子</strong>　若這一下原本打 100,000，自身 HP 高過 80%、王的 HP 低於 15%，同時觸發副本版龍鱗和收割後，100,000 × 1.128 × 1.48＝<strong>166,944</strong>。</p>
+      <p class="note"><strong>低血量例子</strong>　自身剩 30% HP，墮落祈禱 +30%、裝備低血量增傷 +15%、普通版無念無想 +21%、普通版詛咒刻印已疊滿。先合併前兩項，其餘各乘一次，得到 <strong>（1＋0.30＋0.15）× 1.21 × 1.10＝1.92995</strong>。</p>
       <details>
         <summary>展開追擊、燃燒和施放頻率</summary>
         <div class="table-scroll" role="region" aria-label="王卡追擊與技能施放" tabindex="0">
@@ -646,6 +918,44 @@
     </section>
   </main>
   <script>
+    (() => {
+      const job = document.getElementById('damage-job-select');
+      const results = document.getElementById('damage-job-tables');
+      const fixed = document.getElementById('damage-job-coefficients');
+      const groups = [...results.querySelectorAll('[data-job-results]')].map(table => ({
+        table,
+        empty: table.previousElementSibling,
+        rows: [...table.querySelectorAll('tbody tr[data-jobs]')]
+      }));
+
+      function updateJobs() {
+        const matches = entry => entry.dataset.jobs.split(' ').includes(job.value);
+        let fixedCount = 0;
+        for (const { table, empty, rows } of groups) {
+          let visible = 0;
+          for (const row of rows) {
+            row.hidden = !matches(row);
+            if (row.hidden) continue;
+            visible++;
+            for (const entry of row.querySelectorAll('[data-jobs]')) entry.hidden = !matches(entry);
+            if (row.dataset.skillCount) {
+              fixedCount += Number(row.dataset.skillCount);
+              row.querySelector('th').textContent = job.selectedOptions[0].textContent;
+            }
+          }
+          table.hidden = visible === 0;
+          empty.hidden = visible > 0;
+          empty.textContent = job.value ? empty.dataset.jobEmpty : '請先選擇職業。';
+        }
+        fixed.textContent = fixedCount
+          ? `${fixedCount} 項技能對頭目與菁英的固定倍率`
+          : '技能對頭目與菁英的固定倍率';
+      }
+
+      job.addEventListener('change', updateJobs);
+      updateJobs();
+    })();
+
     (() => {
       const calculator = document.getElementById('boss-card-calculator');
       const fields = [...calculator.querySelectorAll('input[type="range"]')];
