@@ -513,6 +513,76 @@
       <h3>卡片結果出現 +20</h3>
       <p>結果顯示 <strong>72+20</strong>，代表擲出 72 點、另加 20 點，總分是 92。卡片的加分條件未公開，現有資料也無法確認加分是否依傷害貢獻。</p>
       <p class="note">右側簡略結果會把得主名字和最高總點數的紀錄放在同一行。當需要優先於貪婪時，那筆點數可能屬於另一人。</p>
+
+      <h3 id="raid-t10-mob-gear">T10 小怪傳說裝備掉落率</h3>
+      <p>下表是<strong>尋寶率 0%</strong>、裝備掉落名額尚有剩餘時，每擊殺一隻怪、掉出<strong>指定一件</strong>裝備的機率。同列有多件時，機率適用於各件。掉落物為一般品級 T10，由玩家自行拾取。</p>
+      <div class="table-scroll" role="region" aria-labelledby="raid-t10-mob-gear" tabindex="0">
+        <table aria-labelledby="raid-t10-mob-gear">
+          <thead><tr><th scope="col" class="text-cell">普通小怪</th><th scope="col" class="text-cell">副本</th><th scope="col" class="text-cell">裝備</th><th scope="col">任意品質</th><th scope="col">傳說</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="text-cell">南瓜魂</th><td>死者之國</td><td class="text-cell">海洋魔女之腳鞭</td><td>0.01651%</td><td>0.000245%</td></tr>
+            <tr><th scope="row" class="text-cell">南瓜魂</th><td>死者之國</td><td class="text-cell">勇士左輪手槍</td><td>0.01588%</td><td>0.000236%</td></tr>
+            <tr><th scope="row" class="text-cell">萬聖魔</th><td>死者之國</td><td class="text-cell">快速的布林其來福槍</td><td>0.01651%</td><td>0.000245%</td></tr>
+            <tr><th scope="row" class="text-cell">萬聖魔</th><td>死者之國</td><td class="text-cell">高級輕便鞋</td><td>0.01699%</td><td>0.000252%</td></tr>
+            <tr><th scope="row" class="text-cell">萬聖魔</th><td>死者之國</td><td class="text-cell">勇士風魔飛鏢</td><td>0.01588%</td><td>0.000236%</td></tr>
+            <tr><th scope="row" class="text-cell">兔斯拉</th><td>死者之國</td><td class="text-cell">勇士霰彈槍</td><td>0.01588%</td><td>0.000236%</td></tr>
+            <tr><th scope="row" class="text-cell">兔斯拉</th><td>死者之國</td><td class="text-cell">水靈之書</td><td>0.01699%</td><td>0.000252%</td></tr>
+            <tr><th scope="row" class="text-cell">白幽靈</th><td>兩個副本</td><td class="text-cell">秘銀之衣</td><td>0.01849%</td><td>0.000274%</td></tr>
+            <tr><th scope="row" class="text-cell">鬼娃樹</th><td>兩個副本</td><td class="text-cell">紅蘿蔔鞭、突襲隊長的長矛、大地之弓</td><td>0.01651%</td><td>0.000245%</td></tr>
+            <tr><th scope="row" class="text-cell">假面鬼</th><td>兩個副本</td><td class="text-cell">騎乘之徽章</td><td>0.01699%</td><td>0.000252%</td></tr>
+            <tr><th scope="row" class="text-cell">假面鬼</th><td>兩個副本</td><td class="text-cell">刺藤拳刃</td><td>0.01651%</td><td>0.000245%</td></tr>
+            <tr><th scope="row" class="text-cell">赤蒼蠅</th><td>封印神殿</td><td class="text-cell">手套</td><td>0.01699%</td><td>0.000252%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4 id="raid-t10-wave-minis">波次中沿用小王掉落規則的怪</h4>
+      <div class="table-scroll" role="region" aria-labelledby="raid-t10-wave-minis" tabindex="0">
+        <table aria-labelledby="raid-t10-wave-minis">
+          <thead><tr><th scope="col" class="text-cell">波次怪</th><th scope="col" class="text-cell">副本</th><th scope="col" class="text-cell">裝備</th><th scope="col">任意品質</th><th scope="col">傳說</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="text-cell">嗜血怪人</th><td>兩個副本</td><td class="text-cell">廚刀、卡卡普劍、勇士升龍拳套</td><td>16.6667%</td><td>0.5423%</td></tr>
+            <tr><th scope="row" class="text-cell">銀月魔女</th><td>兩個副本</td><td class="text-cell">瘋兔別針、破壞之杖、魔王的斗篷、勇士吉他</td><td>12.4998%</td><td>0.4067%</td></tr>
+            <tr><th scope="row" class="text-cell">無顱武士</th><td>封印神殿</td><td class="text-cell">狂暴吉他、熟練者之錘、隕石鋼鐵鎧甲</td><td>16.6667%</td><td>0.5423%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">普通小怪逐件判定。這三種波次怪則先打亂裝備順序，一次擊殺最多掉一件，所以表內是某件裝備最後被抽中的機率。指定裝備的傳說掉落率＝該裝備掉落率 × 掉落後抽成傳說的機率。尋寶率 0% 時，普通小怪抽成傳說的機率約 1.484%，這三種波次怪約 3.254%。提高尋寶率會提高傳說比例。</p>
+
+      <h3 id="raid-t10-boss-gear">T10 尾王與指定小王掉落</h3>
+      <p>死者之國與封印神殿的招募介面各列出相同的 <strong>52 種副本品級 T10 裝備</strong>。介面的預覽以整個副本為單位。</p>
+      <div class="table-scroll" role="region" aria-labelledby="raid-t10-boss-gear" tabindex="0">
+        <table aria-labelledby="raid-t10-boss-gear">
+          <thead><tr><th scope="col" class="text-cell">副本</th><th scope="col" class="text-cell">首領</th><th scope="col" class="text-cell">全團裝備件數</th><th scope="col" class="text-cell">副本卡片</th></tr></thead>
+          <tbody>
+            <tr><td class="text-cell">死者之國</td><th scope="row" class="text-cell">死神 安庫（尾王）</th><td class="text-cell">人數 × 0.6，無條件進位<br>6／10／20／30 人為 4／6／12／18 件</td><td class="text-cell">死神 安庫卡片・副本</td></tr>
+            <tr><td class="text-cell">死者之國</td><th scope="row" class="text-cell">突變木乃伊犬（小王）</th><td class="text-cell">未確認</td><td class="text-cell">預覽未列專屬副本卡片</td></tr>
+            <tr><td class="text-cell">死者之國</td><th scope="row" class="text-cell">無顱武士長（小王）</th><td class="text-cell">未確認</td><td class="text-cell">無顱武士長卡片・副本</td></tr>
+            <tr><td class="text-cell">封印神殿</td><th scope="row" class="text-cell">別西卜（尾王）</th><td class="text-cell">人數 × 0.75，無條件進位<br>6／10／20／30 人為 5／8／15／23 件</td><td class="text-cell">別西卜卡片・副本</td></tr>
+            <tr><td class="text-cell">封印神殿</td><th scope="row" class="text-cell">使徒 ×3（小王）</th><td class="text-cell">未確認</td><td class="text-cell">使徒卡片・副本</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">件數是全團的尾王裝備數，小王另外計算。遊戲內的通用說明列出王卡掉落率 <strong>20%～35%</strong>、部分有卡片的精英 <strong>每隻 8%</strong>。兩張尾王卡的個別機率、多人場的卡片件數與每位玩家擲得的機率尚未確認。</p>
+      <p class="note">擲骰視窗有時會在物品旁顯示來源。帶有首領名稱的擲骰紀錄可確認該首領曾掉過哪件裝備。要估計逐件機率，還需要記錄同一首領的總擊殺次數與每次掉落。</p>
+
+      <h4 id="raid-t10-boss-pool">兩個副本共通的裝備預覽</h4>
+      <div class="table-scroll" role="region" aria-labelledby="raid-t10-boss-pool" tabindex="0">
+        <table aria-labelledby="raid-t10-boss-pool">
+          <thead><tr><th scope="col" class="text-cell">部位</th><th scope="col" class="text-cell">裝備</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="text-cell">武器（33）</th><td class="text-cell"><strong>破壞之杖、大巫師之杖、靈魂之杖</strong>、海洋魔女之腳鞭、勇士左輪手槍、快速的布林其來福槍、勇士風魔飛鏢、勇士霰彈槍、水靈之書、紅蘿蔔鞭、突襲隊長的長矛、大地之弓、刺藤拳刃、廚刀、卡卡普劍、勇士升龍拳套、勇士吉他、狂暴吉他、熟練者之錘、破甲短錐、高爾夫球桿、夜勝魔的雙子銳劍(藍)、尋礦之劍、血靈魔劍、死亡引導者、貝伽勒巨斧、血腥戰斧、心破壞斧、克萊伊特斧、騎士長矛、樞機長槍、岩漿拳套、精製升龍拳套</td></tr>
+            <tr><th scope="row" class="text-cell">鎧甲（4）</th><td class="text-cell">秘銀之衣、隕石鋼鐵鎧甲、歐羅萊昂的制服、神聖的衣裳</td></tr>
+            <tr><th scope="row" class="text-cell">披肩（4）</th><td class="text-cell">騎乘之徽章、魔王的斗篷、巴基力的斗篷、海灘斗篷</td></tr>
+            <tr><th scope="row" class="text-cell">鞋子（3）</th><td class="text-cell">高級輕便鞋、巴基力的長靴、變形長靴</td></tr>
+            <tr><th scope="row" class="text-cell">盾牌（2）</th><td class="text-cell">謊言紀錄本、強硬鋼盾</td></tr>
+            <tr><th scope="row" class="text-cell">飾品（2）</th><td class="text-cell">瘋兔別針、鈽鐳別針</td></tr>
+            <tr><th scope="row" class="text-cell">頭上（2）</th><td class="text-cell">巴基力頭具、羽毛貝雷帽</td></tr>
+            <tr><th scope="row" class="text-cell">頭中（1）</th><td class="text-cell">精靈耳</td></tr>
+            <tr><th scope="row" class="text-cell">頭下（1）</th><td class="text-cell">金屬口罩</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section aria-labelledby="intruders">
