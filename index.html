@@ -218,12 +218,12 @@
           <thead><tr><th scope="col" class="text-cell">卡片類別</th><th scope="col">每次消耗</th><th scope="col">最高可合成</th></tr></thead>
           <tbody>
             <tr><th scope="row" class="text-cell">一般卡</th><td>6 張</td><td>改⁵+3</td></tr>
-            <tr><th scope="row" class="text-cell">小王卡／副本菁英卡</th><td>5 張</td><td>改⁵+3</td></tr>
-            <tr><th scope="row" class="text-cell">MVP 卡／副本首領卡／隱藏王卡（封印卡）</th><td>3 張</td><td>改⁵+5</td></tr>
+            <tr><th scope="row" class="text-cell">小王卡</th><td>5 張</td><td>改⁵+3</td></tr>
+            <tr><th scope="row" class="text-cell">MVP 卡／隱藏王卡（封印卡）</th><td>3 張</td><td>改⁵+5</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">歐西里斯卡片無法合成改⁵+。已上鎖的卡片要先在卡冊解鎖。</p>
+      <p class="note">歐西里斯卡片無法合成改⁵+。全服補償卡無法合成。只計卡冊裡未上鎖的卡，已鑲在裝備上的卡不會消耗。改⁵+ 合成無每日次數限制。</p>
 
       <h3 id="card-fusion-fees">各階單次手續費</h3>
       <div class="table-scroll" role="region" aria-labelledby="card-fusion-fees" tabindex="0">
@@ -248,7 +248,7 @@
       <p>每格依序列出所需的改⁵卡片張數與累計卡普拉點數。手續費從改⁵升到目標階級起算，包含合成中間階材料卡的費用。</p>
       <div class="table-scroll" role="region" aria-labelledby="card-fusion-totals" tabindex="0">
         <table aria-labelledby="card-fusion-totals">
-          <thead><tr><th scope="col">合成結果</th><th scope="col">一般卡</th><th scope="col">小王卡</th><th scope="col">MVP／隱藏王卡</th></tr></thead>
+          <thead><tr><th scope="col">合成結果</th><th scope="col">一般卡</th><th scope="col">小王卡</th><th scope="col">MVP／隱藏王卡（封印卡）</th></tr></thead>
           <tbody>
             <tr><th scope="row">改⁵+1</th><td>6 張／80 萬點</td><td>5 張／80 萬點</td><td>3 張／80 萬點</td></tr>
             <tr><th scope="row">改⁵+2</th><td>36 張／580 萬點</td><td>25 張／500 萬點</td><td>9 張／340 萬點</td></tr>
@@ -258,7 +258,24 @@
           </tbody>
         </table>
       </div>
-      <p class="note">張數與手續費依遊戲公告 V0.18.7，各類卡片上限依 V0.18.8。</p>
+
+      <h3 id="card-fusion-raid">副本卡與難度專屬卡</h3>
+      <p><strong>「・副本」與難度專屬卡都不能合成。</strong> 普通難度取得的「・副本」卡無法合成「・惡夢」卡，難度卡之間也無法升階。</p>
+      <div class="table-scroll" role="region" aria-labelledby="card-fusion-raid" tabindex="0">
+        <table aria-labelledby="card-fusion-raid">
+          <thead><tr><th scope="col" class="text-cell">副本難度</th><th scope="col" class="text-cell">掉落卡片後綴</th><th scope="col" class="text-cell">效果相對原卡</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="text-cell">普通</th><td class="text-cell">・副本</td><td class="text-cell">×4.2</td></tr>
+            <tr><th scope="row" class="text-cell">惡夢</th><td class="text-cell">・惡夢</td><td class="text-cell">×6.3</td></tr>
+            <tr><th scope="row" class="text-cell">地獄</th><td class="text-cell">・地獄</td><td class="text-cell">×8.4</td></tr>
+            <tr><th scope="row" class="text-cell">地獄Ⅱ</th><td class="text-cell">・地獄Ⅱ</td><td class="text-cell">×10.5</td></tr>
+            <tr><th scope="row" class="text-cell">地獄Ⅲ</th><td class="text-cell">・地獄Ⅲ</td><td class="text-cell">×12.6</td></tr>
+            <tr><th scope="row" class="text-cell">地獄Ⅳ</th><td class="text-cell">・地獄Ⅳ</td><td class="text-cell">×14</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">難度專屬卡由對應難度掉落，菁英與中王掉落的難度卡在通關後才擲骰。也可在通關該副本的對應難度後，用遠征勳章兌換，計入副本卡片的每週限購。王卡的特殊效果有各自的上限。</p>
+      <p class="note">依 V0.19.1 遊戲內說明整理。合成按鈕停用時，選單會顯示原因，例如卡片上鎖、張數不足或卡普拉點數不足。</p>
     </section>
 
     <section aria-labelledby="reroll">
