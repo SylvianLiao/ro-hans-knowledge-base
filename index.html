@@ -135,6 +135,7 @@
     <a href="#drop-settings">關卡掉落率</a>
     <a href="#boss-card-title">王卡計算器</a>
     <a href="#damage">傷害計算公式</a>
+    <a href="#boss-damage-limits">世界王與副本王限傷</a>
     <a href="#incoming-damage">受傷計算公式</a>
     <a href="#character-stats">角色數值</a>
     <a href="#party">一般遠征組隊</a>
@@ -736,6 +737,22 @@
         </div>
         <p class="note">追擊等直接扣血的額外傷害，已用觸發命中或平均命中作為基數，因此不再重套一整套角色增傷、不另擲一次爆擊。若造成擊殺，仍會進入擊殺判定。額外施放與燃燒各有自己的計算流程。</p>
       </details>
+    </section>
+
+    <section aria-labelledby="boss-damage-limits">
+      <h2 id="boss-damage-limits">世界王與副本王限傷</h2>
+      <p class="description">同一招的單段傷害、王實際扣掉的血量和結算傷害，可能是三個不同的數字。</p>
+      <div class="table-scroll" role="region" aria-labelledby="boss-damage-limits" tabindex="0">
+        <table aria-labelledby="boss-damage-limits">
+          <thead><tr><th scope="col" class="text-cell">場景</th><th scope="col" class="text-cell">限傷規則</th><th scope="col" class="text-cell">例子與未確認項目</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="text-cell">世界王 · 單段傷害</th><td class="text-cell">每段回報最多計入 <strong>10 億 × 命中前的本機王血比例</strong>，再把同一秒內各段計入的傷害加總。</td><td class="text-cell">以血量剛同步時為例，王剩 50% 時單段最多回報 5 億，剩 15% 時最多回報 1.5 億。伺服器端是否另有每人或全場上限，公開資訊未確認。</td></tr>
+            <tr><th scope="row" class="text-cell">世界王 · 護盾</th><td class="text-cell">王血降到 <strong>30%</strong> 時會開一次 <strong>10 秒護盾</strong>。護盾期間打王不扣血，也不計入傷害排名。</td><td class="text-cell">一場只觸發一次。</td></tr>
+            <tr><th scope="row" class="text-cell">團隊遠征副本王</th><td class="text-cell">每秒彙總傷害，跳過世界王的單段截斷。結算有<strong>全場每秒上限</strong>和<strong>遞減計分</strong>，實際扣血最多扣完王的剩餘血量。</td><td class="text-cell">全場上限的數值、遞減門檻與算法，以及不同難度是否共用門檻，公開資訊未確認。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">世界王的單段傷害若已達回報上限，再提高該段傷害也不會增加回報值。估算技能輸出時，可逐段套用上限再加總。</p>
     </section>
 
     <section aria-labelledby="incoming-damage">
